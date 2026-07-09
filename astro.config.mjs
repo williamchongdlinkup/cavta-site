@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Static output. `site` is updated to the real Railway domain at deploy time (M6).
+// Static output. `site` is the live Railway domain — drives canonical + Open Graph URLs.
 export default defineConfig({
   output: 'static',
-  site: 'https://cavta.example.com',
+  site: 'https://cavta-site-production.up.railway.app',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
 });
