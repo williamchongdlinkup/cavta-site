@@ -59,8 +59,15 @@ public/         styles.css, client scripts, favicon, robots.txt, images
 server.mjs      static file server for production
 ```
 
-## Rights
+## Licence & rights
 
-The archive's own connective data (attestations, prosopography, alignments, prose) is
-licensed **CC BY 4.0**. Third-party images and editions are shown under their own
-licences and linked, not re-hosted. Full detail on `/credits`.
+Dual-licensed (see [`LICENSE`](./LICENSE)):
+
+- **Code** — the Astro site, templates, styles, and build config — under the **MIT**
+  licence.
+- **Content & data** — the archive's own attestation records, prosopography,
+  cross-canon alignments, and editorial prose — under **CC BY 4.0**.
+
+Third-party images and textual editions are covered by neither: they are shown under
+their own licences and linked, not re-hosted, and some readings are withheld pending
+rights clearance. Full detail on `/credits`.
