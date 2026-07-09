@@ -1,0 +1,934 @@
+{
+  "places": [
+    {
+      "id": "CAFMTA-PLC-10",
+      "name": "Hazara District (findspot of the Utaraya bhikṣuṇī reliquary)",
+      "region": "Gandhāra",
+      "modern_location": "Hazara Division, Khyber Pakhtunkhwa, Pakistan"
+    },
+    {
+      "id": "CAFMTA-PLC-11",
+      "name": "Kalawan (Taxila)",
+      "region": "Gandhāra",
+      "modern_location": "Kalawan monastic complex, Taxila, Punjab, Pakistan"
+    },
+    {
+      "id": "CAFMTA-PLC-12",
+      "name": "Bajaur",
+      "region": "Gandhāra",
+      "modern_location": "Bajaur Agency, Khyber Pakhtunkhwa, Pakistan"
+    },
+    {
+      "id": "CAFMTA-PLC-13",
+      "name": "Mathurā (Lion Capital findspot)",
+      "region": "Northern India (Śaka satrapal)",
+      "modern_location": "Mathura, Uttar Pradesh, India"
+    },
+    {
+      "id": "CAFMTA-PLC-14",
+      "name": "Wardak",
+      "region": "Gandhāra / eastern Afghanistan",
+      "modern_location": "Wardak Province, near Kabul, Afghanistan"
+    },
+    {
+      "id": "CAFMTA-PLC-15",
+      "name": "Hadda (probable origin of the Nun of Milan figurine)",
+      "region": "Gandhāra / eastern Afghanistan",
+      "modern_location": "Hadda, Nangarhar Province, Afghanistan"
+    },
+    {
+      "id": "CAFMTA-PLC-16",
+      "name": "Bāmiyān (Schøyen manuscript provenance)",
+      "region": "Central Asia / Afghanistan",
+      "modern_location": "Bāmiyān, Afghanistan"
+    },
+    {
+      "id": "CAFMTA-PLC-17",
+      "name": "Turfan oasis",
+      "region": "Central Asia",
+      "modern_location": "Turpan, Xinjiang, China"
+    },
+    {
+      "id": "CAFMTA-PLC-18",
+      "name": "Gilgit",
+      "region": "Central Asia / northern Pakistan",
+      "modern_location": "Gilgit, Gilgit-Baltistan, Pakistan"
+    },
+    {
+      "id": "CAFMTA-PLC-19",
+      "name": "Cadota / Niya",
+      "region": "Central Asia",
+      "modern_location": "Niya archaeological site, Minfeng, Xinjiang, China"
+    },
+    {
+      "id": "CAFMTA-PLC-20",
+      "name": "Provenance unknown (Gandhāran art market)",
+      "region": "Gandhāra",
+      "modern_location": "unrecorded"
+    }
+  ],
+  "titles": [
+    {
+      "id": "CAFMTA-TTL-10",
+      "term": "bhikṣuṇī",
+      "gloss": "fully ordained Buddhist nun",
+      "is_lineage_role": false
+    },
+    {
+      "id": "CAFMTA-TTL-11",
+      "term": "śrāmaṇerī",
+      "gloss": "female novice",
+      "is_lineage_role": false
+    },
+    {
+      "id": "CAFMTA-TTL-12",
+      "term": "śikṣamāṇā",
+      "gloss": "probationary nun (two-year training stage before full ordination)",
+      "is_lineage_role": false
+    },
+    {
+      "id": "CAFMTA-TTL-13",
+      "term": "upāsikā",
+      "gloss": "female lay devotee",
+      "is_lineage_role": false
+    },
+    {
+      "id": "CAFMTA-TTL-14",
+      "term": "dānapati (female) / dānamukha",
+      "gloss": "female donor / donation-patron",
+      "is_lineage_role": false
+    },
+    {
+      "id": "CAFMTA-TTL-15",
+      "term": "upādhyāyinī",
+      "gloss": "female preceptor who confers ordination",
+      "is_lineage_role": true
+    },
+    {
+      "id": "CAFMTA-TTL-16",
+      "term": "sārdhavihāriṇī",
+      "gloss": "co-resident pupil nun of a preceptor",
+      "is_lineage_role": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "CAFMTA-SRC-10",
+      "label": "Reliquary inscription of the nun Utaraya (bhikhuṇi)",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 226)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "schist miniature stūpa (reliquary)",
+      "palaeography_date": "year 157 of Azes = 99/100 CE",
+      "date_start": 99,
+      "date_end": 100,
+      "place_id": "CAFMTA-PLC-10",
+      "find_context": "Hazara District, Pakistan; a miniature reliquary stūpa",
+      "holding": "Asian Art Museum, San Francisco, inv. 1999.49",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0226"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 35 (CKI 226), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Salomon, Richard. 1995. 'Three Dated Kharoṣṭhī Inscriptions.' In Salomon 1995b: 133–139.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 35 (CKI 226). In David Jongeward et al., Gandhāran Buddhist Reliquaries. Seattle: Early Buddhist Manuscripts Project."
+      ],
+      "data_status": "sourced",
+      "snippet": "The inscription explicitly styles the donor 'utaraya bhikhuṇi' — the nun Utaraya — who establishes a relic of the Buddha in the Kharavala Great Forest Monastery to honour her mother and father; one of the very few Gāndhārī inscriptions to name a woman with the monastic title bhikṣuṇī.",
+      "title_terms": [
+        "bhikṣuṇī",
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-10"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-11",
+      "label": "Reliquary inscription of the laywoman Caṃdrabhi",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 172)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "school": "Sarvāstivāda",
+      "support": "copper sheet, found with a miniature stūpa",
+      "palaeography_date": "year 134 of Azes = 76/77 CE",
+      "date_start": 76,
+      "date_end": 77,
+      "place_id": "CAFMTA-PLC-11",
+      "find_context": "Kalawan, Taxila, Pakistan",
+      "holding": "National Museum, New Delhi, inv. 8788 (KW 31-289/1)",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/cki0172"
+      },
+      "english_ref": {
+        "name": "English discussion & translation — Ruegg 2005, JIABS 28.1 (open access)",
+        "url": "https://journals.ub.uni-heidelberg.de/index.php/jiabs/article/view/8956"
+      },
+      "citations": [
+        "Konow, Sten. 1931–32. Edition of the Kalawan copper-plate inscription.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 29 (CKI 172)."
+      ],
+      "data_status": "sourced",
+      "snippet": "The lay-follower (uasia = upāsikā) Caṃdrabhi, daughter of the householder Dhrama and wife of Bhadravala, establishes relics in a womb-stūpa together with her brother, sons, daughter and daughters-in-law, in the possession of the Sarvāstivāda teachers — a female lay donor heading a family dedication.",
+      "title_terms": [
+        "upāsikā",
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-11"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-12",
+      "label": "Reliquary of Loṇa, lady of the women's quarters",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 247)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "schist reliquary lid",
+      "palaeography_date": "1st c. BCE – early 1st c. CE",
+      "date_start": -25,
+      "date_end": 25,
+      "place_id": "CAFMTA-PLC-20",
+      "find_context": "provenance unknown; private collection",
+      "holding": "private collection",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0247"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 5 (CKI 247), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Salomon, Richard. 1995a. Edition of the reliquary lid inscription of Loṇa.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 5 (CKI 247)."
+      ],
+      "data_status": "sourced",
+      "snippet": "Loṇa, a lady of the women's quarters (aṃteuria) of prince Viṣ̄uvarma and daughter of a householder (grahavadi-dhita), establishes relics of the Buddha in her own name — an independent female dedicator identified by household descent rather than a husband.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-12"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-13",
+      "label": "Reliquary of Utara, wife of the general Iṃdravarma (I)",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 265)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "schist cylindrical reliquary, letters inlaid with gold",
+      "palaeography_date": "early 1st c. CE",
+      "date_start": 1,
+      "date_end": 30,
+      "place_id": "CAFMTA-PLC-12",
+      "find_context": "Bajaur, Pakistan",
+      "holding": "Hirayama Ikuo Silk Road Museum, Hokuto, Japan, inv. 100156",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0265"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 10 (CKI 265), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Salomon, Richard. 1997a. Edition of the Utara reliquary inscription.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 10 (CKI 265)."
+      ],
+      "data_status": "sourced",
+      "snippet": "Utara, wife of the general Iṃdravarma (I) of the Apraca house, establishes a stūpa 'in a previously unestablished place' in her own name — a royal-house woman acting as primary donor.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-13"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-14",
+      "label": "Bajaur reliquary of Iṃdravarma (I): dedication naming Rukhuṇaka and female kin",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 242)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "schist spherical reliquary",
+      "palaeography_date": "year 63 of Azes = 5/6 CE",
+      "date_start": 5,
+      "date_end": 6,
+      "place_id": "CAFMTA-PLC-12",
+      "find_context": "Bajaur, Pakistan",
+      "holding": "Metropolitan Museum of Art, New York, inv. 1987.142.71a,b",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0242"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 8 (CKI 242), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Salomon, Richard. 1982; and Salomon 2005a: 360, 380–381, 385. Editions of the Iṃdravarma reliquary.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 8 (CKI 242)."
+      ],
+      "data_status": "sourced",
+      "snippet": "The reliquary dedication of prince Iṃdravarma (I) names an unusually dense network of Apraca women as merit-sharers — his mother Rukhuṇaka, sisters and wife Vasavadata, Mahaveda and Ṇika, and the lady of the house Utara — documenting women's place in a dynastic donation.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-14",
+        "CAFMTA-PER-15"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-15",
+      "label": "Mathurā Lion Capital: dedication of Yasi Kamui",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 48)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "stone (sandstone) lion-capital",
+      "palaeography_date": "early 1st c. CE (satrap Rajula/Śoḍāsa)",
+      "date_start": -1,
+      "date_end": 30,
+      "place_id": "CAFMTA-PLC-13",
+      "find_context": "Mathurā; the well-known Śaka 'Lion Capital'",
+      "holding": "British Museum, London, inv. 1889,0314.1",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0048"
+      },
+      "english_ref": {
+        "name": "English edition & translation — Konow 1929, CII II.1 (public domain, archive.org)",
+        "url": "https://archive.org/details/in.ernet.dli.2015.62020"
+      },
+      "citations": [
+        "Konow, Sten. 1929. Kharoshṭhī Inscriptions with the Exception of those of Aśoka (CII II.1): 30–49.",
+        "Falk, Harry. 2011. Study of the Mathurā Lion Capital inscriptions.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 20 (CKI 48)."
+      ],
+      "data_status": "sourced",
+      "snippet": "On the Mathurā Lion Capital, Yasi Kamui — chief wife of the great satrap Rajula, daughter of the young king Kharaosta and mother of Nadadiaka — establishes a relic together with her mother Abuhola, paternal grandmother Piśpas̱i, brother and a retinue of donors, a matrilineal chain of named women in a Buddhist dedication.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-16"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-16",
+      "label": "Wardak reliquary of the daughter of Vag̱amareg̱a",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 509)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "school": "Mahāsāṃghika",
+      "support": "bronze spherical reliquary",
+      "palaeography_date": "year 51 of Kanishka = 177/178 CE",
+      "date_start": 177,
+      "date_end": 178,
+      "place_id": "CAFMTA-PLC-14",
+      "find_context": "Khavada, Wardak, near Kabul, Afghanistan",
+      "holding": "private collection",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0509"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 44 (CKI 509), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Falk, Harry. 2008a. Study of the Wardak reliquaries.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 44 (CKI 509)."
+      ],
+      "data_status": "sourced",
+      "snippet": "A companion reliquary to the famous Wardak vase, in which an unnamed daughter of Vag̱amareg̱a establishes relics of the Buddha in a Mahāsāṃghika monastery for the merit of her parents and family — an anonymous woman as principal dedicator, though her personal name is not preserved.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-17"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-17",
+      "label": "Reliquary donation of Śira (crystal-goose deposit)",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 64)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "reliquary (found with a crystal goose figurine)",
+      "palaeography_date": "1st c. CE",
+      "date_start": 1,
+      "date_end": 60,
+      "place_id": "CAFMTA-PLC-20",
+      "find_context": "provenance unrecorded; the original was lost and published from an eye-copy",
+      "holding": "location unknown (original lost)",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0064"
+      },
+      "english_ref": {
+        "name": "English edition & translation — Konow 1929, CII II.1 (public domain, archive.org)",
+        "url": "https://archive.org/details/in.ernet.dli.2015.62020"
+      },
+      "citations": [
+        "Konow, Sten. 1929. Kharoshṭhī Inscriptions (CII II.1): 83–86.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 48 (CKI 64)."
+      ],
+      "data_status": "sourced",
+      "snippet": "A short donation formula recording that Śira, a woman, establishes a relic of the Buddha in honour of her mother and father; the second half of the text is obscure and the object itself is lost, so the reading rests on Konow's eye-copy.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-18"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-18",
+      "label": "Reliquary lid naming the wife Sacabhama",
+      "source_type": "inscription",
+      "collection_name": "Corpus of Kharoṣṭhī Inscriptions (CKI 400)",
+      "script": "Kharoṣṭhī",
+      "language": "Gāndhārī",
+      "support": "schist spherical reliquary lid",
+      "palaeography_date": "early 1st c. CE",
+      "date_start": 1,
+      "date_end": 45,
+      "place_id": "CAFMTA-PLC-20",
+      "find_context": "provenance unknown",
+      "holding": "Asian Civilisations Museum, Singapore, inv. 1994.4956-1",
+      "harvested_from": {
+        "name": "gandhari.org (Catalog of Kharoṣṭhī Inscriptions)",
+        "url": "https://gandhari.org/corpus/CKI0400"
+      },
+      "english_ref": {
+        "name": "English text & translation — Baums 2012, no. 50 (CKI 400), open-access PDF",
+        "url": "https://stefanbaums.com/publications/baums_2012.pdf"
+      },
+      "citations": [
+        "Krishnan, Gauri Parimoo. 2007: 81, 268. Catalogue entry.",
+        "Baums, Stefan. 2012. 'Catalog and Revised Texts and Translations of Gandhāran Reliquary Inscriptions,' no. 50 (CKI 400)."
+      ],
+      "data_status": "sourced",
+      "snippet": "A fragmentary reliquary lid preserving only '…and of (his) wife Sacabhama', a female co-dedicatee named in a relic donation whose opening (with the husband's name) was inscribed on a now-missing matching container.",
+      "title_terms": [
+        "dānapati (female) / dānamukha"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-19"
+      ]
+    },
+    {
+      "id": "CAFMTA-SRC-19",
+      "label": "Schøyen fragment of the Mahāsāṃghika-Lokottaravāda Prātimokṣa-Vibhaṅga",
+      "source_type": "manuscript",
+      "collection_name": "The Schøyen Collection (MS 2382/269)",
+      "script": "Brāhmī (Gilgit/Bāmiyān type)",
+      "language": "Buddhist Hybrid Sanskrit",
+      "school": "Mahāsāṃghika-Lokottaravāda",
+      "support": "palm-leaf / birch-bark folio",
+      "palaeography_date": "c. 6th–8th c. CE",
+      "date_start": 500,
+      "date_end": 800,
+      "place_id": "CAFMTA-PLC-16",
+      "find_context": "reportedly from the Bāmiyān manuscript finds, Afghanistan",
+      "holding": "The Schøyen Collection, Oslo/London, MS 2382/269",
+      "harvested_from": {
+        "name": "schoyencollection.com",
+        "url": "https://www.schoyencollection.com/"
+      },
+      "english_ref": {
+        "name": "English (parallel recension) — Kabilsingh, The Bhikkhunī Pāṭimokkha of the Six Schools (Mahāsāṃghika)",
+        "url": "https://www.buddhanet.net/pdf_file/bhikkhuni_patimokkha.pdf"
+      },
+      "citations": [
+        "Braarvig, Jens, ed. 2000. Manuscripts in the Schøyen Collection I: Buddhist Manuscripts, vol. I. Oslo: Hermes Publishing (Prātimokṣa-Vibhaṅga of the Mahāsāṃghika-Lokottaravādins, pp. 233–241)."
+      ],
+      "data_status": "sourced",
+      "snippet": "A manuscript fragment of the Mahāsāṃghika-Lokottaravāda Prātimokṣa-Vibhaṅga, the school whose bhikṣuṇī-vinaya is otherwise known from the Roth 1970 palm-leaf; it belongs to the disciplinary literature that regulated the ordination and conduct of nuns.",
+      "title_terms": [
+        "bhikṣuṇī"
+      ],
+      "person_ids": []
+    },
+    {
+      "id": "CAFMTA-SRC-20",
+      "label": "Turfan fragments of the Sarvāstivāda Bhikṣuṇī-prātimokṣa",
+      "source_type": "manuscript",
+      "collection_name": "German Turfan Collection, Berlin (Sanskrithandschriften aus den Turfanfunden / SHT)",
+      "script": "Brāhmī (Central Asian / Turkestan Gupta)",
+      "language": "Sanskrit",
+      "school": "Sarvāstivāda",
+      "support": "paper / palm-leaf fragments",
+      "palaeography_date": "c. 5th–8th c. CE",
+      "date_start": 400,
+      "date_end": 800,
+      "place_id": "CAFMTA-PLC-17",
+      "find_context": "recovered by the German Turfan expeditions (1902–1914) from the Turfan oasis",
+      "holding": "Staatsbibliothek zu Berlin / Berlin-Brandenburg Academy Turfan Collection",
+      "harvested_from": {
+        "name": "Digitales Turfan-Archiv (SHT)",
+        "url": "https://turfan.bbaw.de/"
+      },
+      "english_ref": {
+        "name": "English (parallel recension) — Kabilsingh, The Bhikkhunī Pāṭimokkha of the Six Schools (Sarvāstivāda)",
+        "url": "https://www.buddhanet.net/pdf_file/bhikkhuni_patimokkha.pdf"
+      },
+      "citations": [
+        "Waldschmidt, Ernst. 1926. Bruchstücke des Bhikṣuṇī-Prātimokṣa der Sarvāstivādins (Kleinere Sanskrit-Texte 3). Leipzig.",
+        "Wille, Klaus (ed.). Sanskrithandschriften aus den Turfanfunden (SHT), Wiesbaden/Stuttgart: Franz Steiner."
+      ],
+      "data_status": "sourced",
+      "snippet": "Sanskrit manuscript fragments of the Sarvāstivāda Bhikṣuṇī-prātimokṣa — the recited code of nuns' rules — edited by Ernst Waldschmidt in 1926 from the Berlin Turfan finds, direct evidence for a functioning bhikṣuṇī vinaya tradition in Central Asia.",
+      "title_terms": [
+        "bhikṣuṇī"
+      ],
+      "person_ids": []
+    },
+    {
+      "id": "CAFMTA-SRC-21",
+      "label": "Gilgit Mūlasarvāstivāda karmavācanā collection (ordination formulae)",
+      "source_type": "manuscript",
+      "collection_name": "Gilgit Manuscripts",
+      "script": "Gilgit/Bāmiyān-type Brāhmī (proto-Śāradā)",
+      "language": "Buddhist Sanskrit",
+      "school": "Mūlasarvāstivāda",
+      "support": "birch-bark folios",
+      "palaeography_date": "c. 6th–7th c. CE",
+      "date_start": 500,
+      "date_end": 700,
+      "place_id": "CAFMTA-PLC-18",
+      "find_context": "part of the Gilgit manuscript hoard discovered in 1931 near Gilgit",
+      "holding": "Gilgit manuscript corpus (dispersed; principal holdings in New Delhi and Srinagar)",
+      "harvested_from": {
+        "name": "International Dunhuang Programme",
+        "url": "https://idp.bl.uk/"
+      },
+      "citations": [
+        "von Hinüber, Oskar. 1969. 'Eine Karmavācanā-Sammlung aus Gilgit.' Zeitschrift der Deutschen Morgenländischen Gesellschaft 119(1): 102–132.",
+        "Schmidt, Michael. 1994. 'Zur Schulzugehörigkeit einer nepalesischen Handschrift der Bhikṣuṇī-Karmavācanā.' In Untersuchungen zur buddhistischen Literatur. Göttingen: Vandenhoeck & Ruprecht."
+      ],
+      "data_status": "illustrative",
+      "snippet": "A Gilgit birch-bark karmavācanā collection preserving Mūlasarvāstivāda legal-act formulae; such collections include the karmavācanā for bhikṣuṇī ordination and probationer (śikṣamāṇā) training, though the specific folios naming nuns' procedures require folio-level verification.",
+      "title_terms": [
+        "bhikṣuṇī",
+        "śikṣamāṇā",
+        "upādhyāyinī"
+      ],
+      "person_ids": []
+    },
+    {
+      "id": "CAFMTA-SRC-22",
+      "label": "Roth 1970 palm-leaf Mahāsāṃghika-Lokottaravāda Bhikṣuṇī-vinaya",
+      "source_type": "manuscript",
+      "collection_name": "Tibetan palm-leaf manuscript (K. P. Jayaswal Research Institute edition)",
+      "script": "'Proto-Bengali-cum-Maithili' (early Nāgarī type)",
+      "language": "Buddhist Hybrid Sanskrit",
+      "school": "Mahāsāṃghika-Lokottaravāda",
+      "support": "palm-leaf",
+      "palaeography_date": "manuscript c. 11th–12th c. CE; text far older",
+      "date_start": 1000,
+      "date_end": 1200,
+      "place_id": "CAFMTA-PLC-16",
+      "find_context": "palm-leaf manuscript preserved in Tibet, edited from a photographic copy",
+      "holding": "edition: K. P. Jayaswal Research Institute, Patna (Tibetan Sanskrit Works Series XII)",
+      "harvested_from": {
+        "name": "IUCAT / HathiTrust catalogue record",
+        "url": "https://catalog.hathitrust.org/Record/000263019"
+      },
+      "english_ref": {
+        "name": "English — Kabilsingh, Six Schools (rules); full Vinaya trans. Hirakawa 1982 (print)",
+        "url": "https://www.buddhanet.net/pdf_file/bhikkhuni_patimokkha.pdf"
+      },
+      "citations": [
+        "Roth, Gustav. 1970. Bhikṣuṇī-Vinaya, Including Bhikṣuṇī-Prakīrṇaka and a Summary of the Bhikṣu-Prakīrṇaka of the Ārya-Mahāsāṃghika-Lokottaravādin. Patna: K. P. Jayaswal Research Institute.",
+        "Nolot, Édith. 1991. Règles de discipline des nonnes bouddhistes: le bhikṣuṇīvinaya de l'école Mahāsāṃghika-Lokottaravādin. Paris: Collège de France."
+      ],
+      "data_status": "sourced",
+      "snippet": "The most complete surviving bhikṣuṇī-vinaya of the Mahāsāṃghika-Lokottaravāda school, edited by Gustav Roth from a Tibetan palm-leaf manuscript; it lays out the full disciplinary code, ordination procedure and lineage roles (upādhyāyinī, sārdhavihāriṇī) for nuns.",
+      "title_terms": [
+        "bhikṣuṇī",
+        "śikṣamāṇā",
+        "upādhyāyinī",
+        "sārdhavihāriṇī"
+      ],
+      "person_ids": []
+    },
+    {
+      "id": "CAFMTA-SRC-24",
+      "label": "Niya/Cadota Kharoṣṭhī wooden documents (female persons and property)",
+      "source_type": "document",
+      "collection_name": "Niya Kharoṣṭhī documents (Boyer–Rapson–Senart corpus)",
+      "script": "Kharoṣṭhī",
+      "language": "Niya Prakrit (Gāndhārī)",
+      "support": "wooden tablets (wedge and rectangular)",
+      "palaeography_date": "c. 3rd–4th c. CE (Kroraina kingdom)",
+      "date_start": 235,
+      "date_end": 325,
+      "place_id": "CAFMTA-PLC-19",
+      "find_context": "administrative archive excavated by Aurel Stein at Niya (ancient Cadota)",
+      "holding": "British Library / British Museum (Stein collection) and other repositories",
+      "harvested_from": {
+        "name": "University of Washington Silk Road Texts (Burrow translation)",
+        "url": "https://depts.washington.edu/silkroad/texts/niyadocts.html"
+      },
+      "citations": [
+        "Boyer, A. M., E. J. Rapson, and É. Senart. 1920–1929. Kharoṣṭhī Inscriptions Discovered by Sir Aurel Stein in Chinese Turkestan. Oxford: Clarendon Press.",
+        "Burrow, T. 1940. A Translation of the Kharoṣṭhī Documents from Chinese Turkestan. London: Royal Asiatic Society."
+      ],
+      "data_status": "illustrative",
+      "snippet": "The Cadota administrative archive records women in legal and property matters (purchase, adoption, wages, disputes) and monastic personnel including novices; it illustrates the document record-type for female legal agency in Central Asia, but individual tablets naming a bhikṣuṇī require case-by-case verification against the Boyer–Rapson–Senart edition.",
+      "title_terms": [
+        "upāsikā",
+        "śrāmaṇerī"
+      ],
+      "person_ids": [
+        "CAFMTA-PER-21"
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "CAFMTA-PER-10",
+      "headword": "Utaraya",
+      "name_forms": {
+        "gandhari": "Utaraya"
+      },
+      "gender": "female",
+      "floruit": "late 1st c. CE (99/100 CE)",
+      "is_named": true,
+      "epithets": "the nun (bhikhuṇi) who established a relic in the Kharavala Great Forest Monastery",
+      "title_ids": [
+        "CAFMTA-TTL-10"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-11",
+      "headword": "Caṃdrabhi",
+      "name_forms": {
+        "gandhari": "Caṃdrabhi",
+        "sanskrit": "Candrabhī"
+      },
+      "gender": "female",
+      "floruit": "later 1st c. CE (76/77 CE)",
+      "is_named": true,
+      "epithets": "lay-follower (upāsikā), daughter of the householder Dhrama, wife of Bhadravala",
+      "title_ids": [
+        "CAFMTA-TTL-13"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-12",
+      "headword": "Loṇa",
+      "name_forms": {
+        "gandhari": "Loṇa"
+      },
+      "gender": "female",
+      "floruit": "1st c. BCE – early 1st c. CE",
+      "is_named": true,
+      "epithets": "lady of the women's quarters (aṃteuria) of prince Viṣ̄uvarma; daughter of a householder",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-13",
+      "headword": "Utara",
+      "name_forms": {
+        "gandhari": "Utara"
+      },
+      "gender": "female",
+      "floruit": "early 1st c. CE",
+      "is_named": true,
+      "epithets": "wife of the general Iṃdravarma (I) of the Apraca royal house",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-14",
+      "headword": "Rukhuṇaka",
+      "name_forms": {
+        "gandhari": "Rukhuṇaka"
+      },
+      "gender": "female",
+      "floruit": "early 1st c. CE",
+      "is_named": true,
+      "epithets": "mother of Iṃdravarma (I), wife of Viṣ̄uvarma king of Apraca",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-15",
+      "headword": "Vasavadata",
+      "name_forms": {
+        "gandhari": "Vasavadata"
+      },
+      "gender": "female",
+      "floruit": "early 1st c. CE",
+      "is_named": true,
+      "epithets": "sister of Iṃdravarma (I); possibly later wife of Suhasoma (donor of CKI 369)",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-16",
+      "headword": "Yasi Kamui",
+      "name_forms": {
+        "gandhari": "Yasi Kamui"
+      },
+      "gender": "female",
+      "floruit": "early 1st c. CE",
+      "is_named": true,
+      "epithets": "chief wife of the great satrap Rajula; daughter of the young king Kharaosta; mother of Nadadiaka",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-17",
+      "headword": "[name lost] daughter of Vag̱amareg̱a",
+      "gender": "female",
+      "floruit": "later 2nd c. CE (177/178 CE)",
+      "is_named": false,
+      "epithets": "unnamed daughter of Vag̱amareg̱a who established relics in a Mahāsāṃghika monastery",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-18",
+      "headword": "Śira",
+      "name_forms": {
+        "gandhari": "Śira"
+      },
+      "gender": "female",
+      "floruit": "1st c. CE",
+      "is_named": true,
+      "epithets": "female donor of a relic (inscription known only from an eye-copy)",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-19",
+      "headword": "Sacabhama",
+      "name_forms": {
+        "gandhari": "Sacabhama"
+      },
+      "gender": "female",
+      "floruit": "early 1st c. CE",
+      "is_named": true,
+      "epithets": "wife named as co-dedicatee on a reliquary lid",
+      "title_ids": [
+        "CAFMTA-TTL-14"
+      ],
+      "data_status": "sourced"
+    },
+    {
+      "id": "CAFMTA-PER-21",
+      "headword": "[women of Cadota, various]",
+      "gender": "female",
+      "floruit": "3rd–4th c. CE",
+      "is_named": false,
+      "epithets": "women appearing in Niya/Cadota legal and property documents (illustrative composite)",
+      "title_ids": [],
+      "data_status": "illustrative",
+      "is_collective": true
+    }
+  ],
+  "attestations": [
+    {
+      "id": "CAFMTA-ATT-10",
+      "person_id": "CAFMTA-PER-10",
+      "source_id": "CAFMTA-SRC-10",
+      "claim_type": "held-title",
+      "claim": "Utaraya is explicitly titled 'bhikhuṇi' (bhikṣuṇī, nun) in the Gāndhārī reliquary inscription.",
+      "title_id": "CAFMTA-TTL-10",
+      "confidence": "high",
+      "confidence_note": "The word 'bhikhuṇi' is read directly in the text (utaraya bhikhuṇi pradiṭhavati); one of the clearest epigraphic attestations of the title for a woman.",
+      "citations": [
+        "Salomon 1995b: 133–139; Baums 2012 no. 35 (CKI 226)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-11",
+      "person_id": "CAFMTA-PER-10",
+      "source_id": "CAFMTA-SRC-10",
+      "claim_type": "made-donation",
+      "claim": "The nun Utaraya established a relic of the Buddha in the Kharavala Great Forest Monastery in honour of her parents.",
+      "confidence": "high",
+      "citations": [
+        "Salomon 1995b: 133–139; Baums 2012 no. 35 (CKI 226)"
+      ],
+      "seq": 2
+    },
+    {
+      "id": "CAFMTA-ATT-12",
+      "person_id": "CAFMTA-PER-11",
+      "source_id": "CAFMTA-SRC-11",
+      "claim_type": "held-title",
+      "claim": "Caṃdrabhi is styled 'uasia' (upāsikā, lay-follower) in the Kalawan copper-plate.",
+      "title_id": "CAFMTA-TTL-13",
+      "confidence": "high",
+      "citations": [
+        "Konow 1931–32; Baums 2012 no. 29 (CKI 172)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-13",
+      "person_id": "CAFMTA-PER-11",
+      "source_id": "CAFMTA-SRC-11",
+      "claim_type": "made-donation",
+      "claim": "The laywoman Caṃdrabhi established relics in a womb-stūpa in the possession of the Sarvāstivāda teachers, heading a family dedication.",
+      "confidence": "high",
+      "citations": [
+        "Konow 1931–32; Baums 2012 no. 29 (CKI 172)"
+      ],
+      "seq": 2
+    },
+    {
+      "id": "CAFMTA-ATT-14",
+      "person_id": "CAFMTA-PER-12",
+      "source_id": "CAFMTA-SRC-12",
+      "claim_type": "made-donation",
+      "claim": "Loṇa, a lady of the women's quarters and daughter of a householder, independently established relics of the Buddha.",
+      "confidence": "high",
+      "confidence_note": "Salomon's reading 'grahavadi-dhita' (daughter of a householder) is preferred over an alternative; the female donor's agency itself is secure.",
+      "citations": [
+        "Salomon 1995a; Baums 2012 no. 5 (CKI 247)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-15",
+      "person_id": "CAFMTA-PER-13",
+      "source_id": "CAFMTA-SRC-13",
+      "claim_type": "made-donation",
+      "claim": "Utara, wife of the general Iṃdravarma (I), established a stūpa in a previously unestablished place in her own name.",
+      "confidence": "high",
+      "citations": [
+        "Salomon 1997a; Baums 2012 no. 10 (CKI 265)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-16",
+      "person_id": "CAFMTA-PER-14",
+      "source_id": "CAFMTA-SRC-14",
+      "claim_type": "named-as-merit-recipient",
+      "claim": "Rukhuṇaka, mother of Iṃdravarma (I), is named among the family for whom Brahman merit is produced in the Bajaur reliquary dedication.",
+      "confidence": "high",
+      "citations": [
+        "Salomon 1982; Salomon 2005a: 380–381; Baums 2012 no. 8 (CKI 242)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-17",
+      "person_id": "CAFMTA-PER-15",
+      "source_id": "CAFMTA-SRC-14",
+      "claim_type": "named-as-merit-recipient",
+      "claim": "Vasavadata, sister of Iṃdravarma (I), is named among the female kin honoured in the Bajaur reliquary dedication.",
+      "confidence": "probable",
+      "confidence_note": "The identification of this Vasavadata with the wife of Suhasoma (CKI 369) is proposed but not certain.",
+      "citations": [
+        "Salomon 1999: 152–153; Salomon 2005a: 385; Baums 2012 no. 8 (CKI 242)"
+      ],
+      "seq": 2
+    },
+    {
+      "id": "CAFMTA-ATT-18",
+      "person_id": "CAFMTA-PER-16",
+      "source_id": "CAFMTA-SRC-15",
+      "claim_type": "made-donation",
+      "claim": "Yasi Kamui, chief wife of the satrap Rajula, established a relic together with her mother, paternal grandmother and brother on the Mathurā Lion Capital.",
+      "confidence": "probable",
+      "confidence_note": "The syntax of the donor list admits several interpretations (Konow/Falk vs Thomas vs Fleet); Yasi as principal donor follows Konow 1929 and Falk 2011.",
+      "citations": [
+        "Konow 1929 (CII II.1): 30–49; Falk 2011; Baums 2012 no. 20 (CKI 48)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-19",
+      "person_id": "CAFMTA-PER-17",
+      "source_id": "CAFMTA-SRC-16",
+      "claim_type": "made-donation",
+      "claim": "An unnamed daughter of Vag̱amareg̱a established relics of the Buddha in a Mahāsāṃghika monastery at Wardak for the merit of her family.",
+      "confidence": "probable",
+      "confidence_note": "The donor's personal name is not preserved in the text; the reconstruction of 'daughter' as subject follows Falk 2008a.",
+      "citations": [
+        "Falk 2008a; Baums 2012 no. 44 (CKI 509)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-20",
+      "person_id": "CAFMTA-PER-18",
+      "source_id": "CAFMTA-SRC-17",
+      "claim_type": "made-donation",
+      "claim": "Śira established a relic of the Buddha in honour of her mother and father.",
+      "confidence": "uncertain",
+      "confidence_note": "The original object is lost; the text is known only from Konow's eye-copy and the second half of the inscription is obscure.",
+      "citations": [
+        "Konow 1929 (CII II.1): 83–86; Baums 2012 no. 48 (CKI 64)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-21",
+      "person_id": "CAFMTA-PER-19",
+      "source_id": "CAFMTA-SRC-18",
+      "claim_type": "named-as-co-donor",
+      "claim": "Sacabhama is named as a wife and co-dedicatee on a reliquary lid.",
+      "confidence": "probable",
+      "confidence_note": "Only the closing clause survives; the opening naming her husband was on a now-missing matching container.",
+      "citations": [
+        "Krishnan 2007: 81, 268; Baums 2012 no. 50 (CKI 400)"
+      ],
+      "seq": 1
+    },
+    {
+      "id": "CAFMTA-ATT-23",
+      "person_id": "CAFMTA-PER-21",
+      "source_id": "CAFMTA-SRC-24",
+      "claim_type": "appears-in-record",
+      "claim": "Women of Cadota appear as parties in legal and property transactions in the Niya Kharoṣṭhī documents.",
+      "confidence": "uncertain",
+      "confidence_note": "Illustrative composite of the document record-type; no single tablet here is verified to name a bhikṣuṇī, and readings should be checked against Boyer–Rapson–Senart.",
+      "citations": [
+        "Boyer, Rapson & Senart 1920–1929; Burrow 1940"
+      ],
+      "seq": 1
+    }
+  ]
+}

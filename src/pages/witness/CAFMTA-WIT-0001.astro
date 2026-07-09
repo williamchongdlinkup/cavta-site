@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildDict } from '../../i18n/chrome';
+import { witnessById, sourceById, personById } from '../../lib/query';
+
+const wit = witnessById('CAFMTA-WIT-0001')!;
+const src = sourceById(wit.source_id)!;
+const attested = wit.attested_person_ids.map((id) => personById(id)!).filter(Boolean);
+---
+<BaseLayout
+  title="Bajaur fragment 1 — CAVTA · Female Monasticism collection"
+  active="witness"
+  mockbar="Demonstration build · <b>CAVTA</b> — Witness viewer (image + transcription)"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · readings illustrative, not an edition">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / <a href="/search">Witnesses</a> / Bajaur fragment 1</div>
+  <div class="pagehead">
+    <span class="rubric">Text witness · CAFMTA-WIT-0001</span> <span class="dtag real">Sourced record</span> <span class="pstate preview">Preview</span> <span class="pstate planned">Apparatus planned</span>
+    <h1 style="margin-top:0.5rem;">Bajaur fragment 1 <span class="mono" style="font-size:1.1rem;color:var(--ink-faint);">(BC 1)</span> — <em class="sa" style="color:var(--cinnabar);">Dakṣiṇāvibhaṅga-sūtra</em></h1>
+    <div class="sub">Gāndhārī · Kharoṣṭhī · birch bark · 1st–2nd c. CE · Bajaur Collection (Dir region, Pakistan)</div>
+  </div>
+
+  <p class="srcline" style="margin-top:1rem;font-size:0.9rem;"><b>Exemplar witness.</b> One worked example of the image-and-transcription workspace — not the extent of the data. The sourced corpus of attested nuns lives in the <a href="/the-nuns">person records</a>; the deep-zoom viewer and critical apparatus shown here are <span class="pstate planned">Planned</span>, and fill as the research team transcribes further witnesses.</p>
+
+  <details class="enables">
+    <summary>What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li><b>Image beside text.</b> Provided IIIF imagery in a deep-zoom viewer (Mirador) on the left; the diplomatic transcription on the right — the core philological workspace.</li>
+        <li><b>Multispectral layers.</b> Toggle between provided colour and multispectral/pseudo-colour images to read faded ink (imaging supplied externally; the archive only displays it).</li>
+        <li><b>Honest editing.</b> Lacunae, supplied text, and uncertain readings are marked typographically; the critical apparatus records variants and editorial decisions.</li>
+        <li><b>Everything connected.</b> Tabs move from transcription to translation, materiality metadata, the people attested here, and outbound links to every canonical parallel.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="viewer" style="margin-top:1.8rem;">
+
+    <!-- IMAGE PANE -->
+    <div class="imgpane">
+      <div class="imgtools" style="opacity:0.62;pointer-events:none;" title="Imaging controls — design preview; not active in this build">
+        <span class="pstate planned">Planned</span>
+        <span class="on">Colour</span>
+        <span>Multispectral</span>
+        <span>Pseudo-colour</span>
+        <span>+ zoom</span>
+        <span>− zoom</span>
+        <span>↺ rotate</span>
+      </div>
+      <div class="imgstage">
+        <img src="/images/gandhara-birchbark-bl-or14915.jpg" alt="Gāndhārī Kharoṣṭhī birch-bark scroll fragment (British Library, Or. 14915/31, 1st c. CE)" loading="lazy" style="max-height:430px;width:auto;border-radius:2px;filter:drop-shadow(0 14px 30px rgba(0,0,0,0.5));" />
+      </div>
+      <div class="iiif">British Library · Or. 14915/31 · CC0</div>
+      <p class="srcline" style="margin-top:0.5rem;"><span class="pstate planned">Planned</span> The imaging controls above are a design preview — <b>Colour</b> is the provided still image; multispectral, pseudo-colour, deep-zoom and rotate depend on externally supplied imaging and are not active in this build.</p>
+    </div>
+
+    <!-- TEXT PANE -->
+    <div class="txtpane">
+      <div class="tabbar">
+        <a class="on" href="#wtab-translation">Translation</a>
+        <a href="#wtab-diplomatic">Diplomatic</a>
+        <a href="#wtab-apparatus">Apparatus</a>
+        <a href="#wtab-metadata">Metadata</a>
+        <a href="#wtab-people">People</a>
+      </div>
+      <div class="txtbody">
+
+        <span class="rubric wtab-target" id="wtab-translation">Content of the discourse</span> <span class="dtag real">Sourced</span>
+        <p style="margin-top:0.9rem;">Mahāprajāpatī Gautamī approaches the Blessed One bearing a new pair of robes and offers them to him. He directs her to give the gift to the Order: <em>“Give it to the Saṅgha, Gautamī; when you give to the Saṅgha, both I and the Saṅgha will be honoured.”</em></p>
+        <p>The discourse then sets out fourteen kinds of gift made to a person, and ranks gifts to the <b>dual Order — of monks (<em class="sa">bhikṣu-saṅgha</em>) and of nuns (<em class="sa">bhikṣuṇī-saṅgha</em>)</b> — among the highest fields of merit, closing with the fourfold purification of an offering (by giver, by recipient, by both, by neither).</p>
+        <p class="srcline">Rendering after the Pāli <em>Dakkhiṇāvibhaṅga-sutta</em> (MN 142) and Strauch's edition of the Gāndhārī BC 1. The naming of the nuns' order as a field of merit is the feature that makes this witness central to the project.</p>
+
+        <div class="app wtab-target" id="wtab-diplomatic" style="margin-top:1.6rem;">
+          <span class="rubric">Diplomatic transcription · Gāndhārī (Kharoṣṭhī)</span> <span class="pstate planned">Planned</span>
+          <div style="border:1px dashed var(--ink-faint);border-radius:2px;padding:0.9rem 1rem;margin-top:0.7rem;background:rgba(35,27,17,0.03);">
+            <p class="mono" style="font-size:0.74rem;color:var(--ink-soft);margin:0;line-height:1.6;">
+              Planned: the verbatim Gāndhārī diplomatic text (with lacuna and supplied-text markup) rendered <b>live from the gandhari.org edition of BC 1</b>, aligned line-by-line to the provided image at left.
+            </p>
+            <p class="srcline" style="margin-top:0.6rem;">Not reproduced in this build — the published reading belongs to Strauch's edition (Strauch 2017) and is displayed by harvest/permission, never re-keyed by hand. <span class="pstate planned">Verbatim text — in development</span></p>
+          </div>
+        </div>
+
+        <div class="app wtab-target" id="wtab-apparatus">
+          <p><b>Apparatus &amp; parallels.</b> &nbsp;<span class="dtag real">Sourced</span> Pāli MN 142; Chinese Madhyama-āgama <b>MĀ 180</b> (瞿曇彌經, Taishō vol. 1, no. 26); Tibetan Mūlasarvāstivāda parallel. The Gāndhārī version belongs to a Madhyama-āgama-type collection. <a href="/parallel/CAFMTA-SYN-0001">Open synopsis →</a></p>
+          <p class="srcline"><span class="pstate planned">Planned</span> Line-level variant notes are drawn from the editions in future development; not shown in this build. <a href="/roadmap">See roadmap →</a></p>
+        </div>
+
+        <div class="wtab-target" id="wtab-people" style="border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem;">
+          <span class="rubric">Attested here</span> <span class="dtag real">Sourced</span>
+          <p style="margin:0.5rem 0 0;">{attested.map((p, i) => (<>{i > 0 && <span>, </span>}<a href={`/person/${p.id}`}>{p.headword}</a></>))} · <span class="mono" style="font-size:0.78rem;color:var(--ink-faint);">+ the order of nuns (<em class="sa">bhikṣuṇī-saṅgha</em>) as collective recipient</span></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- METADATA STRIP -->
+  <section class="section wtab-target" id="wtab-metadata" style="padding:2.6rem 0;">
+    <span class="rubric">Materiality &amp; provenance</span> <span class="dtag real">Sourced</span>
+    <table class="metatable" style="margin-top:1rem;">
+      {src.support && <tr><th>Support</th><td>{src.support}</td></tr>}
+      {src.script && <tr><th>Script</th><td>{src.script}</td></tr>}
+      {src.language && <tr><th>Language</th><td>{src.language}</td></tr>}
+      {src.palaeography_date && <tr><th>Date</th><td>{src.palaeography_date} (palaeographic)</td></tr>}
+      {src.school && <tr><th>School</th><td>{src.school}</td></tr>}
+      {src.find_context && <tr><th>Find context</th><td>{src.find_context}</td></tr>}
+      {src.holding && <tr><th>Holding</th><td>{src.holding}</td></tr>}
+      {src.harvested_from && <tr><th>Harvested from</th><td><a href={src.harvested_from.url ?? '#'}>{src.harvested_from.name}</a> — this archive adds attestation &amp; parallels</td></tr>}
+      {src.licence && <tr><th>Licence</th><td>{src.licence}</td></tr>}
+      <tr><th>Identifiers</th><td><span class="mono">{wit.id}</span>{wit.scholarly_siglum && <> · scholarly designation <span class="mono">{wit.scholarly_siglum}</span></>} · CTS URN &amp; DOI on deposit</td></tr>
+    </table>
+
+    <div class="provenance">
+      <span class="rubric">Data provenance</span>
+      <ul>
+        <li><span class="dtag real">Sourced</span> &nbsp;Identification, materiality, and content of <b>BC 1 (<em class="sa">Dakṣiṇāvibhaṅga-sūtra</em>)</b>, and the parallels MN 142 / MĀ 180 (T. 26). <span class="cite">Strauch 2008, <em>JIABS</em> 31(1–2): 103–136; I. Strauch, “Mahāprajāpatī Gautamī and the order of nuns in a Gandhāran Version of the Dakṣiṇāvibhaṅgasūtra,” in A. Collett (ed.), <em>Women in Early Indian Buddhism</em> (OUP, 2013); Strauch 2017; gandhari.org.</span></li>
+        <li><span class="dtag real">Open image</span> &nbsp;The image shown is a real Gāndhārī Kharoṣṭhī birch-bark scroll — <b>British Library, Or. 14915/31</b> (1st c. CE), released <b>CC0</b> (public domain) via Flickr Commons. It is displayed as a representative fragment; it is <em>not</em> the Bajaur BC 1 plate itself, which is shown via the provider's IIIF manifest in production.</li>
+        <li><span class="dtag illus">Illustrative</span> &nbsp;Verbatim Gāndhārī transcription and line-level apparatus are not reproduced (they load from gandhari.org in production).</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<style>
+  /* Tab-bar targets clear the sticky site header when jumped to. */
+  .wtab-target { scroll-margin-top: 100px; }
+</style>
+
+</BaseLayout>

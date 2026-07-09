@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+import { femaleIndividuals, femaleGroups, attestationCount, attestationsForPerson, titleTermsForPerson, sourceById } from '../lib/query';
+
+const people = femaleIndividuals();
+const groups = femaleGroups();
+const sourcedCount = people.filter((p) => p.data_status === 'sourced').length;
+---
+<BaseLayout
+  title="The Nuns — CAVTA · Female Monasticism collection"
+  active="nuns"
+  mockbar="Demonstration build · <b>CAVTA</b> — Register of nuns"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · names &amp; figures illustrative">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / The Nuns</div>
+  <div class="pagehead">
+    <h1>The nuns</h1>
+    <div class="sub"><span class="pstate live">Live</span> &nbsp;The register is functional in this build · <span class="dtag real">Sourced</span> = real &amp; citable &nbsp; <span class="dtag illus">Illustrative</span> = placeholder</div>
+  </div>
+
+  <details class="enables">
+    <summary>What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li><b>The archive's headline payload.</b> The one thing no existing corpus offers: every named or implied nun gathered into one browsable register, drawn across collections, scripts, and languages.</li>
+        <li><b>Filter the population <span class="pstate planned">Planned</span></b> Faceting by monastic title, place, and century will let you ask questions like “which women held the title <em class="sa">dharmabhāṇikā</em>?” or “who is attested at Niya?” For now the full register is browsable below, and each card opens the evidence.</li>
+        <li><b>Honest, evidence-first cards.</b> Each entry shows how strongly the person is attested and by how many sources — fragmentary and contested figures are shown as such, not flattened.</li>
+        <li><b>Gateway to lineages.</b> Each card opens a person record with attestations, titles, and the female teacher–pupil network reconstructed from inscriptions.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="chips" style="margin-top:1.6rem;opacity:0.62;pointer-events:none;" title="Filter &amp; sort — planned; not active in this build">
+    <span class="fchip">filter title</span>
+    <span class="fchip">filter place</span>
+    <span class="fchip">filter century</span>
+    <span class="fchip">filter school</span>
+    <span class="fchip" style="margin-left:auto;">sort: attestations</span>
+  </div>
+  <div class="filternote"><span class="pstate planned">Planned</span> Faceting &amp; sort are in development. The register below is live — browse every entry and open any card for its evidence.</div>
+
+  <div class="prosop">
+    {people.map((p) => {
+      const sourced = p.data_status === 'sourced';
+      const terms = titleTermsForPerson(p);
+      const n = attestationCount(p.id);
+      const srcList = attestationsForPerson(p.id)
+        .map((a) => (a.source_label
+          ? a.source_label.split(' · ')[0]
+          : a.source_id ? sourceById(a.source_id)?.label ?? null : null))
+        .filter(Boolean)
+        .slice(0, 3)
+        .join(' · ');
+      const flor = [p.floruit, p.epithets].filter(Boolean).join(' · ');
+      return (
+        <a class="pcard" href={`/person/${p.id}`} style={sourced ? undefined : 'opacity:0.72;'}>
+          <div class="pname">{p.headword}</div>
+          <div class="pflor">{flor} &nbsp;<span class={sourced ? 'dtag real' : 'dtag illus'}>{sourced ? 'Sourced' : 'Illustrative'}</span></div>
+          <div class="titles">{terms.map((t) => <span class="ttl">{t}</span>)}</div>
+          <div class="pmeta">{n > 0
+            ? <span><b>{n} attestation{n === 1 ? '' : 's'}</b>{srcList ? <span> · {srcList}</span> : null}</span>
+            : <span>listed in the register</span>}</div>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="results-meta" style="border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2rem;">{people.length} individuals in the register · {sourcedCount} sourced · each entry tied to the evidence that attests it</div>
+
+  {groups.length > 0 && (
+    <div class="groupsec">
+      <h3>Group &amp; aggregate records</h3>
+      <p class="groupnote">These stand for <b>many</b> unnamed women, not single individuals — so they are kept separate and excluded from the individual count above.</p>
+      <div class="prosop">
+        {groups.map((p) => {
+          const terms = titleTermsForPerson(p);
+          return (
+            <a class="pcard group" href={`/person/${p.id}`}>
+              <div class="pname">{p.headword} <span class="gtag">Group</span></div>
+              <div class="pflor">{p.epithets}</div>
+              <div class="titles">{terms.map((t) => <span class="ttl">{t}</span>)}</div>
+              <div class="pmeta">aggregate record · represents multiple women</div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  )}
+
+  <div class="planned-block">
+    <div class="ph"><span class="pstate planned">Planned</span><h4>Lineage &amp; network view</h4></div>
+    <p>The register above is live. The <b>verified attestation graph</b> — confidence-rated claims, teacher–pupil lineages, and the female transmission networks reconstructed from inscriptions — is in development. A worked person record previews the model.</p>
+    <a class="more" href="/person/CAFMTA-PER-0001">Preview a person record →</a>
+  </div>
+
+  <div class="provenance">
+    <span class="rubric">Data provenance</span>
+    <ul>
+      <li><span class="dtag real">Sourced</span> &nbsp;Each sourced entry carries real citations, shown on its person record. Canonical figures (Mahāprajāpatī Gautamī, Yaśodharā) and the anonymous Gandhāran “Nun of Milan” stucco figurine (Dhammadinnā &amp; Verardi, <em>ARIRIAB</em> 27, 2024) anchor the register.</li>
+      <li><span class="dtag illus">Illustrative</span> &nbsp;Any entry tagged illustrative demonstrates a record type (a donor, a preceptor, an uncertain identity) and is not for citation; it is replaced by real epigraphy in future development.</li>
+    </ul>
+  </div>
+
+</main>
+
+</BaseLayout>

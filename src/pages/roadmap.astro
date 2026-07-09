@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+---
+<BaseLayout
+  title="Development roadmap — CAVTA · Female Monasticism collection"
+  active="roadmap"
+  mockbar="Demonstration build · <b>CAVTA</b> — Development roadmap"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / Roadmap</div>
+  <div class="pagehead">
+    <span class="rubric">What is built, and what is next</span>
+    <h1 style="margin-top:0.5rem;">Development roadmap</h1>
+    <div class="sub">This demonstration runs the discovery layer on real, harvested data. The deeper scholarly instrument is in active development, and the wider platform opens in future rounds. This page sets out all three horizons, view by view.</div>
+  </div>
+
+  <details class="enables">
+    <summary>How to read this page</summary>
+    <div class="body">
+      <ul>
+        <li><span class="pstate live">Live</span> &nbsp;<b>Functional in this build.</b> Runs now, on real harvested data — genuinely useful as a public discovery tool.</li>
+        <li><span class="pstate preview">Preview</span> &nbsp;<b>One worked example.</b> The feature is real and end-to-end, shown on a single exemplar to prove the method.</li>
+        <li><span class="pstate planned">Planned</span> &nbsp;<b>In development (within CAFMTA).</b> Designed and specified; delivered as the scholarly content and editorial tooling are built out.</li>
+        <li><span class="pstate future">Future Rounds</span> &nbsp;<b>Beyond the current collection.</b> The other CAVTA collections (Prātimokṣa, Karmavācanā, further vinaya themes) — a later horizon on the same platform.</li>
+      </ul>
+    </div>
+  </details>
+
+  <section class="section" style="padding:2.6rem 0 1rem;">
+    <div class="nowplan">
+      <div class="now">
+        <h4><span class="pstate live">Live</span> &nbsp;Working in this build</h4>
+        <ul>
+          <li>Faceted <b>search</b> across the harvested corpus</li>
+          <li>The <b>register of women</b>, each entry tied to its source</li>
+          <li>The <b>witness viewer</b> — image beside transcription</li>
+          <li>One fully worked <b>cross-canon synopsis</b> (Bajaur ‖ Pāli ‖ Chinese ‖ Tibetan)</li>
+          <li>Trilingual interface (EN / 简 / 繁)</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h4><span class="pstate planned">Planned</span> &nbsp;In development</h4>
+        <ul>
+          <li>Verified <b>attestations</b> with confidence &amp; lineage networks</li>
+          <li>The <b>critical apparatus</b> on every witness</li>
+          <li>The <b>full concordance</b> across the whole corpus</li>
+          <li>The <b>editorial workspace</b> for the research team</li>
+          <li>Scholar-verified translations · external deposit &amp; DOIs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding:1rem 0 2rem;">
+    <span class="rubric">View by view</span>
+    <table class="roadmap">
+      <thead>
+        <tr><th>Area</th><th>In this build</th><th>Next</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Search <span class="pstate live">Live</span></td>
+          <td>Faceted full-text discovery across every harvested source; provenance on each result.</td>
+          <td>Search widens automatically as the corpus and the encoded records grow.</td>
+        </tr>
+        <tr>
+          <td>The Nuns <span class="pstate live">Live</span></td>
+          <td>The register of women, auto-seeded from harvested attestations; each entry linked to its source.</td>
+          <td><span class="pstate planned">Planned</span> Verified attestations with confidence ratings; teacher–pupil lineages and female transmission networks.</td>
+        </tr>
+        <tr>
+          <td>Person record <span class="pstate preview">Preview</span></td>
+          <td>One worked record (Mahāprajāpatī Gautamī) proving the attestation model end-to-end.</td>
+          <td><span class="pstate planned">Planned</span> The populated register; the interactive lineage/network graph across all persons.</td>
+        </tr>
+        <tr>
+          <td>Witnesses <span class="pstate preview">Preview</span></td>
+          <td>One worked witness (Bajaur fragment 1) — provided image beside the transcription workspace; materiality and provenance metadata.</td>
+          <td><span class="pstate planned">Planned</span> The critical apparatus; multispectral layers and image↔text line alignment; the full witness corpus.</td>
+        </tr>
+        <tr>
+          <td>Parallels <span class="pstate preview">Preview</span></td>
+          <td>One fully worked cross-canon synopsis (the Dakṣiṇāvibhaṅga across four witnesses).</td>
+          <td><span class="pstate planned">Planned</span> Passage-level alignment extended across the whole corpus; verbatim line-for-line readings.</td>
+        </tr>
+        <tr>
+          <td>Editorial workspace <span class="pstate planned">Planned</span></td>
+          <td><a href="/editorial">Design preview</a> of the authenticated authoring &amp; admin layer.</td>
+          <td><span class="pstate planned">Planned</span> Accounts, roles, the admin panel, and Git-backed editing for the research team.</td>
+        </tr>
+        <tr>
+          <td>Languages <span class="pstate live">Live</span></td>
+          <td>Trilingual interface and editorial prose (EN / 简 / 繁), with a machine-translation notice.</td>
+          <td><span class="pstate planned">Planned</span> Scholar-verified translations that clear the machine-translation badge.</td>
+        </tr>
+        <tr>
+          <td>Preservation &amp; export <span class="pstate planned">Planned</span></td>
+          <td>Records are structured to serialize to standards-compliant formats (TEI/EpiDoc, IIIF, LOD).</td>
+          <td><span class="pstate planned">Planned</span> External-repository deposit with DOIs; API and bulk export.</td>
+        </tr>
+        <tr>
+          <td>Other collections <span class="pstate future">Future Rounds</span></td>
+          <td>The data model is vinaya-general; the female-monastic material is the inaugural collection.</td>
+          <td><span class="pstate future">Future Rounds</span> Prātimokṣa, Karmavācanā, and further vinaya themes as their own collections — see <a href="/future-rounds">Future Rounds</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="future-block">
+    <div class="ph"><span class="pstate future">Future Rounds</span><h4>The wider CAVTA platform</h4></div>
+    <p>Everything above concerns <b>CAFMTA</b>, the inaugural female-monasticism collection. CAVTA is built as a vinaya-general platform: further collections open in later rounds on the same engine, no re-engineering required.</p>
+    <a class="more" href="/future-rounds">See the platform vision →</a>
+  </div>
+
+  <div class="provenance">
+    <span class="rubric">Why the boundary is drawn here</span>
+    <ul>
+      <li>The build shows the whole machine running on data that can be <b>harvested</b> from open corpora (gandhari.org, IDP, SAT, rKTs) at no content-entry cost — a genuinely useful discovery tool on day one.</li>
+      <li>What is <b>in development</b> is the scholarship only expert judgement can produce: verified attestations, the critical apparatus, the cross-canon concordance at scale, and the collaborative editorial layer that captures it.</li>
+      <li>What is a <b>future round</b> is the wider platform — the other vinaya collections beyond the funded flagship.</li>
+    </ul>
+  </div>
+
+</main>
+
+</BaseLayout>

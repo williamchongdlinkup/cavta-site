@@ -1,0 +1,295 @@
+import type {
+  Source, TextWitness, Person, Attestation, LineageRelation, Parallel,
+} from '../lib/types';
+
+// ── Hand-authored worked exemplars (the "Preview" records that prove the model) ──
+
+export const sourcesExemplar: Source[] = [
+  {
+    id: 'CAFMTA-SRC-0001',
+    label: 'Bajaur fragment 1 (BC 1) — Dakṣiṇāvibhaṅga-sūtra',
+    source_type: 'manuscript',
+    collection_name: 'Bajaur',
+    script: 'Kharoṣṭhī',
+    language: 'Gāndhārī',
+    school: 'Dharmaguptaka',
+    support: 'Birch bark scroll',
+    palaeography_date: '1st–2nd c. CE',
+    date_start: 1, date_end: 200,
+    place_id: 'CAFMTA-PLC-0001',
+    find_context: 'Buddhist monastery ruins, Dir region; Dharmaguptaka-linked deposit',
+    holding: 'Bajaur Collection · imaging provided externally (BL / FU Berlin)',
+    harvested_from: { name: 'gandhari.org', url: 'https://gandhari.org/' },
+    citations: [
+      'Strauch 2008, JIABS 31(1–2): 103–136',
+      'I. Strauch, in A. Collett (ed.), Women in Early Indian Buddhism (OUP, 2013)',
+      'Strauch 2017',
+    ],
+    licence: 'Transliteration harvested from gandhari.org under its terms; edition cited (© I. Strauch)',
+    attribution: 'Ed. I. Strauch; digital text gandhari.org (Baums & Glass)',
+    data_status: 'sourced',
+    fragment_variant: 'bark',
+    snippet: 'Mahāprajāpatī Gautamī offers a robe; the Buddha redirects the gift to the saṅgha, naming the order of nuns (bhikṣuṇī-saṅgha) among the fields of merit.',
+    title_terms: ['bhikṣuṇī'],
+    witness_id: 'CAFMTA-WIT-0001',
+    person_ids: ['CAFMTA-PER-0001'],
+  },
+  {
+    id: 'CAFMTA-SRC-0002',
+    label: 'The “Nun of Milan” — Gandhāran bhikṣuṇī figurine',
+    source_type: 'object',
+    collection_name: 'Civico Museo Archeologico, Milan',
+    support: 'Stucco figurine (uninscribed)',
+    palaeography_date: '~2nd c. CE or later (art-historical)',
+    date_start: 100, date_end: 300,
+    place_id: 'CAFMTA-PLC-15',
+    find_context: 'probably from Hadda, Afghanistan; Gandhāran stucco tradition',
+    holding: 'Civico Museo Archeologico, Milan, inv. A 1988.02.01',
+    harvested_from: { name: 'The Open Buddhist University (article mirror)', url: 'https://buddhistuniversity.net/content/articles/nun-of-milan_dhammadina' },
+    // both sources referenced: the ARIRIAB publication and the online article mirror it was harvested from
+    citations: [
+      'Bhikkhunī Dhammadinnā & Giovanni Verardi, “The Nun of Milan: A Gandhāran Bhikṣuṇī Figurine in the Civico Museo Archeologico,” ARIRIAB 27 (2024): 179–186',
+      'Article mirror: The Open Buddhist University, buddhistuniversity.net/content/articles/nun-of-milan_dhammadina',
+    ],
+    licence: 'Object held by the Civico Museo Archeologico, Milan — cited, not re-hosted',
+    attribution: 'Civico Museo Archeologico, Milan (inv. A 1988.02.01); ed./argument Dhammadinnā & Verardi 2024',
+    data_status: 'sourced',
+    snippet: 'A small Gandhāran stucco figurine of a shaven female monastic wearing the saṃkakṣikā, published as a rare iconographic testimony to the presence of ordained bhikṣuṇīs in Gandhāra.',
+    title_terms: ['bhikṣuṇī'],
+    person_ids: ['CAFMTA-PER-0003'],
+  },
+];
+
+export const witnessesExemplar: TextWitness[] = [
+  {
+    id: 'CAFMTA-WIT-0001',
+    source_id: 'CAFMTA-SRC-0001',
+    title_romanized: 'Dakṣiṇāvibhaṅga-sūtra',
+    scholarly_siglum: 'BC 1',
+    canonical_id: 'CAFMTA-WIT-0001',
+    summary_translation: 'Mahāprajāpatī Gautamī approaches the Blessed One bearing a new pair of robes and offers them to him. He directs her to give the gift to the Order; the discourse then ranks gifts to the dual Order — of monks (bhikṣu-saṅgha) and of nuns (bhikṣuṇī-saṅgha) — among the highest fields of merit.',
+    attested_person_ids: ['CAFMTA-PER-0001'],
+    parallel_ids: ['CAFMTA-SYN-0001'],
+    data_status: 'sourced',
+    pstate: 'live',
+  },
+];
+
+export const personsExemplar: Person[] = [
+  {
+    id: 'CAFMTA-PER-0001',
+    headword: 'Mahāprajāpatī Gautamī',
+    name_forms: { sanskrit: 'Mahāprajāpatī Gautamī', pali: 'Mahāpajāpatī Gotamī' },
+    gender: 'female',
+    floruit: 'canonical',
+    is_named: true,
+    epithets: 'the first ordained nun; foster-mother of the Buddha',
+    bio: 'Mahāprajāpatī appears not only as a canonical figure but as the named founder of the nuns’ order, whose ordination establishes the female lineage the rest of this archive documents.',
+    title_ids: ['CAFMTA-TTL-0001', 'CAFMTA-TTL-0007', 'CAFMTA-TTL-0008'],
+    data_status: 'sourced',
+    pstate: 'preview',
+  },
+  {
+    id: 'CAFMTA-PER-0002',
+    headword: 'Yaśodharā',
+    gender: 'female',
+    floruit: 'canonical',
+    is_named: true,
+    epithets: 'receives a prophecy of buddhahood',
+    title_ids: ['CAFMTA-TTL-0001'],
+    data_status: 'sourced',
+    pstate: 'live',
+  },
+  {
+    id: 'CAFMTA-PER-0003',
+    headword: 'The “Nun of Milan”',
+    gender: 'female',
+    floruit: 'Hadda · ~2nd c. CE',
+    is_named: false,
+    epithets: 'an anonymous Gandhāran stucco figurine of a nun',
+    title_ids: ['CAFMTA-TTL-0001'],
+    data_status: 'sourced',
+    pstate: 'live',
+  },
+];
+
+export const attestationsExemplar: Attestation[] = [
+  {
+    id: 'CAFMTA-ATT-0001', person_id: 'CAFMTA-PER-0001',
+    source_id: 'CAFMTA-SRC-0001', witness_id: 'CAFMTA-WIT-0001',
+    source_label: 'Bajaur fragment 1 (BC 1) · Dakṣiṇāvibhaṅga-sūtra · Gāndhārī',
+    source_link: '/witness/CAFMTA-WIT-0001',
+    claim_type: 'made-donation', genre: 'sūtra',
+    claim: 'Offers a pair of robes to the Buddha; he redirects the gift to the saṅgha, and the order of nuns is named among the fields of merit.',
+    title_id: 'CAFMTA-TTL-0001', confidence: 'high',
+    confidence_note: 'named in the text',
+    citations: ['Strauch 2008 / 2017', 'Strauch in Collett (ed.) 2013'], seq: 1,
+  },
+  {
+    id: 'CAFMTA-ATT-0002', person_id: 'CAFMTA-PER-0001',
+    source_label: 'Saddharmapuṇḍarīka-sūtra (Lotus), prophecy chapter · Central Asian witness',
+    // Witness: a Central Asian Skt Saddharmapuṇḍarīka in the British Library, digitized on IDP (Or.11878B(A)).
+    // NB (research team): confirm this is the intended witness and pin the prophecy-chapter folio.
+    source_link: 'https://idp.bl.uk/collection/29F3D4A4F4B44E39892056EF6E9F6F56/',
+    // Edition cited in the claim: Vaidya's Skt text (Mithila 1960), open on the Internet Archive; underlies the GRETIL e-text.
+    edition_ref: { name: 'Sanskrit ed. (Vaidya)', url: 'https://archive.org/details/SaddharmaPundarikaSutraDr.P.L.Vaidya' },
+    claim_type: 'received-prophecy', genre: 'sūtra',
+    claim: 'Receives, together with Yaśodharā, a direct prophecy (vyākaraṇa) of future buddhahood.',
+    related_person_id: 'CAFMTA-PER-0002', confidence: 'high',
+    confidence_note: 'named in the sūtra (Kern–Nanjio / Vaidya eds.)',
+    citations: ['Saddharmapuṇḍarīka, prophecy chapter (Kern–Nanjio; Vaidya)'], seq: 2,
+  },
+  {
+    id: 'CAFMTA-ATT-0003', person_id: 'CAFMTA-PER-0001',
+    source_label: 'Mūlasarvāstivāda Vinaya, Kṣudrakavastu · ordination & funeral accounts · Chinese T.1451',
+    // Witness: the Kṣudrakavastu carries both the ordination and the funeral narrative; read the Chinese (T.1451) on SAT (Taishō database).
+    // The Mūlasarvāstivāda vinaya's Central Asian witness is the Gilgit MS — cf. SRC-21 (Gilgit karmavācanā, IDP).
+    source_link: 'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T1451.html',
+    english_ref: { name: 'English study & translation — Anālayo 2016 (Kṣudrakavastu funeral account)', url: 'https://www.academia.edu/26797765/The_Funeral_of_Mah%C4%81praj%C4%81pat%C4%AB_Gautam%C4%AB_and_Her_Followers_in_the_M%C5%ABlasarv%C4%81stiv%C4%81da_Vinaya' },
+    claim_type: 'founding-event', genre: 'vinaya',
+    claim: 'Founding ordination under the eight gurudharmas; later, an elaborate account of her parinirvāṇa and funeral honours.',
+    confidence: 'high',
+    confidence_note: 'cf. Anālayo, “The Funeral of Mahāprajāpatī Gautamī…” (2016)',
+    citations: ['Anālayo 2016'], seq: 3,
+  },
+  {
+    id: 'CAFMTA-ATT-0004', person_id: 'CAFMTA-PER-0001',
+    source_label: 'Chinese Madhyama-āgama · MĀ 180 (瞿曇彌經) · Taishō 26',
+    source_link: '/parallel/CAFMTA-SYN-0001',
+    claim_type: 'parallel', genre: 'āgama',
+    claim: 'The discourse parallel to the above, named after Gautamī; the robe-gift and redirection to the dual Order recur.',
+    confidence: 'high', confidence_note: 'SAT · parallel to MN 142',
+    citations: ['Madhyama-āgama MĀ 180 (Taishō 26), SAT'], seq: 4,
+  },
+  {
+    id: 'CAFMTA-ATT-0005', person_id: 'CAFMTA-PER-0002',
+    source_label: 'Saddharmapuṇḍarīka-sūtra (Lotus), prophecy chapter · Central Asian witness',
+    source_link: 'https://idp.bl.uk/collection/29F3D4A4F4B44E39892056EF6E9F6F56/',
+    edition_ref: { name: 'Sanskrit ed. (Vaidya)', url: 'https://archive.org/details/SaddharmaPundarikaSutraDr.P.L.Vaidya' },
+    claim_type: 'received-prophecy', genre: 'sūtra',
+    claim: 'Receives, together with Mahāprajāpatī, a prophecy (vyākaraṇa) of future buddhahood.',
+    related_person_id: 'CAFMTA-PER-0001', confidence: 'high',
+    citations: ['Saddharmapuṇḍarīka, prophecy chapter (Kern–Nanjio; Vaidya)'], seq: 1,
+  },
+  {
+    id: 'CAFMTA-ATT-0006', person_id: 'CAFMTA-PER-0003',
+    source_id: 'CAFMTA-SRC-0002',
+    source_label: 'Stucco figurine, Civico Museo Archeologico, Milan',
+    claim_type: 'depicted-as', genre: 'object',
+    claim: 'Depicted as a fully ordained nun in monastic dress (saṃkakṣikā) — material evidence of female monastics in Gandhāra.',
+    title_id: 'CAFMTA-TTL-0001', confidence: 'probable',
+    confidence_note: 'The figurine is uninscribed; identification as a bhikṣuṇī is the art-historical argument of Dhammadinnā & Verardi 2024 (shaven head, monastic saṃkakṣikā).',
+    citations: [
+      'Dhammadinnā & Verardi, ARIRIAB 27 (2024): 179–186',
+      'article mirror: The Open Buddhist University, buddhistuniversity.net',
+    ], seq: 1,
+  },
+];
+
+export const lineageExemplar: LineageRelation[] = [
+  {
+    id: 'CAFMTA-LIN-0001', subject_person_id: 'CAFMTA-PER-0001',
+    relation: 'founds', object_label: 'the first nuns’ order (the 500 Śākyan women)',
+    attestation_id: 'CAFMTA-ATT-0003', confidence: 'high', pstate: 'planned',
+  },
+];
+
+export const parallelsExemplar: Parallel[] = [
+  {
+    id: 'CAFMTA-SYN-0001',
+    title_romanized: 'Dakṣiṇāvibhaṅga',
+    data_status: 'sourced',
+    pstate: 'preview',
+    witness_columns: [
+      { label: 'Gāndhārī', witness_ref: 'Bajaur BC 1 · ed. Strauch', source_link: '/witness/CAFMTA-WIT-0001', rights_held: true },
+      { label: 'Pāli', canonical_ref: 'MN 142 · SuttaCentral', source_link: 'https://suttacentral.net/mn142' },
+      { label: 'Chinese', canonical_ref: 'MĀ 180 · T. 26 · 721c–723a · SAT', source_link: 'https://21dzk.l.u-tokyo.ac.jp/SAT2018/T0026.html' },
+      { label: 'Tibetan', canonical_ref: 'Śamathadeva Upāyikā · Toh 4094 · ju 254a–257a', source_link: 'https://source.84000.co/toh4094' },
+    ],
+    // Pāli column (index 1) is SOURCED from SuttaCentral: Mahāsaṅgīti root text +
+    // Bhikkhu Sujato's translation, both CC0, cited at segment level. Gāndhārī /
+    // Chinese / Tibetan cells stay pending until entered from their editions. The
+    // `divergence` flags on the other columns are illustrative scaffold (drive the
+    // highlight demo), not yet citation-backed.
+    pericopes: [
+      { label: '§1 Setting', cells: [
+        {},
+        { source_text: 'ekaṁ samayaṁ bhagavā sakkesu viharati kapilavatthusmiṁ nigrodhārāme.',
+          script: 'Roman (Pāli)',
+          translation_en: 'At one time the Buddha was staying in the land of the Sakyans, near Kapilavatthu in the Banyan Tree Monastery.',
+          translation_source: 'MN 142:1.2 · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '我聞如是：一時，佛遊釋羇瘦，在加鞞羅衛尼拘類樹園。',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a',
+          translation_en: 'Thus have I heard. At one time the Buddha was dwelling among the Sakyans, in the Nigrodha Park at Kapilavatthu.',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'བཅོམ་ལྡན་འདས་སེར་སྐྱའི་གཞི་ནྱ་གྲོ་དྷའི་ཀུན་དགའ་ར་བ་ན་བཞུགས་ཏེ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 254a', source_status: 'draft' },
+      ] },
+      { label: '§2 The gift', cells: [
+        {},
+        { source_text: 'Atha kho mahāpajāpati gotamī navaṁ dussayugaṁ ādāya yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi.',
+          script: 'Roman (Pāli)',
+          translation_en: 'Then Mahāpajāpati Gotamī approached the Buddha bringing a new pair of garments. She bowed, sat down to one side, and said to the Buddha …',
+          translation_source: 'MN 142:2.1 · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '爾時，摩訶簸邏闍鉢提瞿曇彌持新金縷黃色衣往詣佛所，稽首佛足，却住一面，白曰：「世尊！此新金縷黃色衣我自為世尊作，慈愍我故，願垂納受。」',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a',
+          translation_en: 'At that time Mahāpajāpatī Gotamī approached the Buddha, holding a new robe of yellow color made out of thread with a golden [hue]… “I have made this new robe myself… for the World-honored One. May he condescend to accept it, out of compassion for me.”',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'སྐྱེ་དགུའི་བདག་མོ་ཆེན་མོ་གཽ་ཏ་མའི་གོས་སར་པ་གསེར་གྱི་མདོག་ལྟ་བུ་ཟུང་གཉིས་ཁྱེར་ཏེ། བཅོམ་ལྡན་འདས་ཐུགས་བརྩེ་བའི་སླད་དུ་བཞེས་སུ་གསོལ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 254a', source_status: 'draft' },
+      ] },
+      { label: '§3 Redirection', cells: [
+        { divergence: 'div' },
+        { source_text: 'Saṅghe, gotami, dehi.',
+          script: 'Roman (Pāli)',
+          translation_en: 'Give it to the Saṅgha, Gotamī.',
+          translation_source: 'MN 142:2.5, stated three times · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '世尊告曰：「瞿曇彌！持此衣施比丘眾，施比丘眾已，便供養我，亦供養眾。」',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a · 至再三 (thrice)',
+          translation_en: 'The World-honored One said: Gotamī, take this robe and offer it to the Sangha of monks. In offering it to the Sangha of monks, you will be honoring and supporting me as well as honoring and supporting the Sangha.',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'གཽ་ཏ་མའི་འདི་དག་དགེ་འདུན་ལ་ཕུལ་ཅིག། དགེ་འདུན་ལ་ཕུལ་ན་ང་དང་དགེ་འདུན་གྱིས་ལོངས་སྤྱད་པ་བྱས་པར་འགྱུར་རོ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 254a', source_status: 'draft' },
+      ] },
+      { label: '§4 The nuns’ order', cells: [
+        { divergence: 'div' },
+        { source_text: 'Buddhappamukhe ubhatosaṅghe dānaṁ deti.',
+          script: 'Roman (Pāli)',
+          translation_en: 'One gives a gift to the communities of both monks and nuns headed by the Buddha.',
+          translation_source: 'MN 142:7.3 · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '……世尊般涅槃後不久施二部眾，施比丘眾、施比丘尼眾……',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a · 第五施眾 (5th gift-community)',
+          translation_en: 'A faithful clansman or clanswoman makes offerings to the two communities at a time not long after the World-honored One has attained final nirvana… makes offerings to the Sangha of monks… makes offerings to the Sangha of nuns…',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'དགེ་སློང་མའི་དགེ་འདུན་ལ་སྦྱིན་པ་སྦྱིན་པར་བྱེད་ན་ཡང་དགེ་འདུན་ཡོན་གནས་ཡིན་ནོ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 255a', source_status: 'draft' },
+      ] },
+      { label: '§5 Analysis of gifts', cells: [
+        {},
+        { source_text: 'Cuddasa kho panimānanda, pāṭipuggalikā dakkhiṇā.',
+          script: 'Roman (Pāli)',
+          translation_en: 'Ānanda, there are these fourteen religious donations to individuals.',
+          translation_source: 'MN 142:5.1 · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '阿難！云何有十四私施，得大福，得大果，得大功德，得大廣報？',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a · 十四私施 (14 private gifts)',
+          translation_en: 'Ānanda, what are the fourteen [types of] offering to individuals that bring great merit, great fruit, great virtue, great and extensive results?',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'གང་ཟག་རྣམ་པ་བཅུ་བཞི་གང་ཞེ་ན། དེ་བཞིན་གཤེགས་པ་དགྲ་བཅོམ་པ་ཡང་དག་པར་རྫོགས་པའི་སངས་རྒྱས་ལ་སྦྱིན་པ་སྦྱིན་པར་བྱེད་ན་གང་ཟག་སོ་སོ་ཡོན་གནས་ཡིན་ནོ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 255b', source_status: 'draft' },
+      ] },
+      { label: '§6 Purity of the gift', cells: [
+        {},
+        { source_text: 'Catasso kho imā, ānanda, dakkhiṇā visuddhiyo.',
+          script: 'Roman (Pāli)',
+          translation_en: 'Ānanda, there are these four ways of purifying a religious donation.',
+          translation_source: 'MN 142:9.1 · tr. Sujato (SuttaCentral, CC0)' },
+        { source_text: '有四種布施，三淨施。云何為四？或有布施，因施主淨，非受者；或有布施，因受者淨，非施主；或有布施，非因施主淨，亦非受者；或有布施，因施主淨，受者亦然。',
+          script: 'Hanzi', source_ref: 'T. 26 · 721c–723a · 四種布施 (4 purities)',
+          translation_en: 'Again, Ānanda, there are four types of offering and three purifications of gifts. What are the four? There is the offering that is purified on account of the donor but not the recipient; …on account of the recipient but not the donor; …not purified on account of either the donor or the recipient; and …purified on account of both the donor and the recipient.',
+          translation_source: 'tr. Anālayo, Bingenheimer & Bucknell, Madhyama-āgama III (BDK, 2022) · CC BY-SA 4.0' },
+        { source_text: 'ཀུན་དགའ་བོ་སྦྱིན་པ་བཞི་པོ་འདི་དག་ནི་སྦྱིན་པ་དག་པར་བྱེད་པ་བཞི་སྟེ། བཞི་གང་ཞེ་ན། སྦྱིན་པ་པོ་ཡོངས་སུ་དག་ལ་ལེན་པ་པོ་ཡོངས་སུ་མ་དག་པའི་སྦྱིན་པ་ཡང་ཡོད། ལེན་པ་ཡོངས་སུ་དག་ལ་སྦྱིན་པ་པོ་ཡོངས་སུ་མ་དག་པའི་སྦྱིན་པ་ཡང་ཡོད། སྦྱིན་པ་པོ་ཡང་ཡོངས་སུ་མ་དག་ཅིང་ལེན་པ་པོ་ཡང་ཡོངས་སུ་མ་དག་པའི་སྦྱིན་པ་ཡང་ཡོད། སྦྱིན་པ་པོ་ཡོངས་སུ་དག་པ་ལ་ལེན་པ་པོ་ཡོངས་སུ་དག་པའི་སྦྱིན་པ་ཡང་ཡོད་དོ།',
+          script: 'Tibetan', source_ref: 'D 4094 · ju 256b', source_status: 'draft' },
+      ] },
+    ],
+  },
+];

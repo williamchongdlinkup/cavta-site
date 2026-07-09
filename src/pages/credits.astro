@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+import { sources } from '../data';
+
+const collections = [...new Set(sources.map((s) => s.collection_name))].filter(Boolean).sort();
+const holdings = [...new Set(sources.map((s) => s.holding).filter(Boolean))].sort();
+---
+<BaseLayout
+  title="Rights & credits — CAVTA · Female Monasticism collection"
+  active=""
+  mockbar="Demonstration build · <b>CAVTA</b> — Rights &amp; credits"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · rights &amp; credits">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / Rights &amp; credits</div>
+  <div class="pagehead">
+    <span class="rubric">What is ours, what is linked, what is free</span>
+    <h1 style="margin-top:0.5rem;">Rights &amp; credits</h1>
+    <div class="sub">The archive rests on material with very different rights. The principle is simple: <b>the ancient texts are free; the modern scholarship about them is not</b>. We add an original connective layer over material we mostly <b>link to</b> — re-hosting only what is openly licensed.</div>
+  </div>
+
+  <!-- 1. Archive-original -->
+  <section class="section" style="padding:2.4rem 0 1rem;">
+    <span class="rubric">The archive's own work</span> <span class="dtag real">CC BY 4.0</span>
+    <p class="lead" style="max-width:64ch;margin-top:0.8rem;">The content this project creates — the <b>attestation records</b>, the <b>prosopography</b>, the TEI/EpiDoc <b>encoding</b>, the editorial prose, and the cross-canon <b>alignments</b> — is licensed under <b>Creative Commons Attribution 4.0 (CC&nbsp;BY)</b> and will be deposited, in standards-compliant files with DOIs, in an external trusted repository. This is the archive's own intellectual contribution, and the one layer it can license cleanly.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 2. Images -->
+  <section class="section" style="padding:2.2rem 0;">
+    <span class="rubric">Manuscript &amp; object images</span>
+    <p style="max-width:64ch;">Policy: the archive <b>re-hosts only images that are explicitly openly licensed</b> (public domain, CC0, or CC&nbsp;BY). Everything else is displayed by <b>linking to the holder's IIIF manifest</b> under that institution's own terms — never scraped and re-hosted. Photographs of flat, out-of-copyright manuscripts are treated as free of new copyright (per <em>Bridgeman v. Corel</em> in the US and Art.&nbsp;14 of the EU 2019 Copyright Directive), but institutional access terms are respected regardless.</p>
+    <div class="provenance" style="margin-top:1.4rem;">
+      <span class="rubric">Openly-licensed images used in this demonstration</span>
+      <ul>
+        <li><span class="dtag real">CC0</span> &nbsp;<b>Gāndhārī Kharoṣṭhī birch-bark scroll fragment</b> — British Library, <b>Or.&nbsp;14915/31</b> (1st c. CE). Held and digitised by the British Library; released to the public domain (CC0) via Flickr Commons / Wikimedia Commons. Shown on the home page and in the witness viewer as a <em>representative</em> fragment — it is not the Bajaur BC&nbsp;1 plate, which is displayed via the provider's IIIF manifest in production. <span class="cite"><a href="https://commons.wikimedia.org/wiki/File:Fragmentary_Buddhist_text_-_Gandhara_birchbark_scrolls_(1st_C),_part_31_-_BL_Or._14915.jpg">Wikimedia Commons</a> · The British Library.</span></li>
+        <li><span class="dtag illus">Placeholder</span> &nbsp;The "Featured witness" fragment on the home page and the stylised viewer graphics are decorative drawings, clearly not photographs — used where the actual provided plate is not part of this demonstration.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 3. Texts & editions -->
+  <section class="section" style="padding:2.2rem 0;">
+    <span class="rubric">Transcriptions &amp; critical editions</span>
+    <p style="max-width:64ch;">A modern scholarly edition — its readings, restorations, and apparatus — is a copyrighted work even though the underlying text is ancient. The archive therefore <b>does not reproduce copyrighted editions verbatim</b>: it <b>cites and links</b> them, and the diplomatic-transcription layer loads from the licensed upstream (e.g. gandhari.org) rather than being re-keyed here. Every record carries its citations — for example Strauch (2008/2013/2017) for Bajaur BC&nbsp;1, and Salomon (1995b) &amp; Baums (2012) for the Kharoṣṭhī reliquary inscriptions.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 4. Corpora -->
+  <section class="section" style="padding:2.2rem 0;">
+    <span class="rubric">Corpora we harvest &amp; link — under their own terms</span>
+    <table class="roadmap" style="margin-top:1.2rem;">
+      <thead><tr><th>Resource</th><th>What it provides</th><th>Terms</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://gandhari.org/">gandhari.org</a></td><td>Catalog &amp; Corpus of Gāndhārī Texts; Kharoṣṭhī inscriptions &amp; documents (Baums &amp; Glass)</td><td>Linked/harvested under the project's terms; cited</td></tr>
+        <tr><td><a href="https://idp.bl.uk/">IDP</a></td><td>Central Asian manuscripts &amp; images (International Dunhuang Project)</td><td>Image references linked under IDP / holder terms</td></tr>
+        <tr><td><a href="https://21dzk.l.u-tokyo.ac.jp/SAT2018/">SAT (Taishō)</a></td><td>Chinese canon (e.g. MĀ 180, Taishō 26) — full-text Taishō database</td><td>Free scholarly access; linked under SAT's terms, with attribution</td></tr>
+        <tr><td><a href="https://www.istb.univie.ac.at/kanjur/">rKTs</a> / BDRC</td><td>Tibetan Kanjur/Tanjur references</td><td>Linked by canonical reference under their terms</td></tr>
+        <tr><td><a href="https://suttacentral.net/">SuttaCentral</a></td><td>Pāli parallels (e.g. MN 142)</td><td>CC0 / open</td></tr>
+      </tbody>
+    </table>
+    <p class="srcline" style="margin-top:1rem;">Collections represented in the current seed: {collections.join(' · ')}.</p>
+    {holdings.length > 0 && <p class="srcline">Holding institutions cited: {holdings.join(' · ')}.</p>}
+  </section>
+
+  <hr class="divider">
+
+  <!-- 5. Interface -->
+  <section class="section" style="padding:2.2rem 0;">
+    <span class="rubric">Interface, translations &amp; type</span>
+    <ul style="max-width:66ch;color:var(--ink-soft);">
+      <li><b>Site code &amp; design</b> — original to the project.</li>
+      <li><b>Typefaces</b> — Cormorant Garamond, EB Garamond, and IBM Plex Mono, all under the <b>SIL Open Font License</b> (via Google Fonts).</li>
+      <li><b>Translations</b> — the Simplified and Traditional Chinese interface and editorial prose are <b>machine-translated</b> and carry a "pending scholarly verification" badge; the primary scholarly record (transliterations, apparatus, citations, synopsis readings) is <b>never machine-translated</b> and is shown in its source language in every locale.</li>
+    </ul>
+  </section>
+
+  <div class="provenance">
+    <span class="rubric">In short</span>
+    <ul>
+      <li>Re-host only public-domain / CC0 / CC BY images; link everything else via IIIF under the holder's terms.</li>
+      <li>Never reproduce a copyrighted edition's verbatim text — cite and link.</li>
+      <li>License the archive's own data <b>CC BY</b>; deposit it with DOIs.</li>
+      <li>Attribute every source; label machine-translations.</li>
+    </ul>
+    <p class="srcline" style="margin-top:0.8rem;">This page states how rights are handled here; it is not legal advice. Institutional image terms in particular vary by jurisdiction and should be confirmed before wide publication.</p>
+  </div>
+
+</main>
+
+</BaseLayout>

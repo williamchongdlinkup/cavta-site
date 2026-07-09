@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+---
+<BaseLayout
+  title="Editorial workspace (planned) — CAVTA · Female Monasticism collection"
+  active=""
+  mockbar="Demonstration build · <b>CAVTA</b> — Editorial workspace"
+  banner={{ type: 'planned', html: '<b>Planned · future development.</b> &nbsp;This is a design preview of a component that is not part of the current build. The public site is open to read; only vetted scholars will edit.' }}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · editorial workspace is a design preview, not active"
+  dict={buildDict()}>
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / <a href="/roadmap">Roadmap</a> / Editorial workspace</div>
+  <div class="pagehead">
+    <span class="rubric">Authenticated authoring &amp; administration</span> <span class="pstate planned">Planned</span>
+    <h1 style="margin-top:0.5rem;">The editorial workspace</h1>
+    <div class="sub">Open to read, gated to write. Authorized scholars sign in to author records; every save is written back as a structured file and versioned. Shown here as a design preview — not active in this build.</div>
+  </div>
+
+  <details class="enables">
+    <summary>What this component will do</summary>
+    <div class="body">
+      <ul>
+        <li><b>Accounts &amp; roles.</b> A managed identity provider issues sign-in (email, optional institutional SSO). Three roles: public (read-only), editor, administrator.</li>
+        <li><b>Admin panel.</b> An administrator grants or revokes editor rights by email address and assigns roles — onboarding an RA is one action; off-boarding is immediate.</li>
+        <li><b>Structured editing.</b> Editors author witness, attestation, person, and parallel records through forms; each save serializes to the same TEI/EpiDoc/structured files the public site is built from.</li>
+        <li><b>Provenance for free.</b> Every change is a versioned, attributable commit — editorial history is captured automatically, and the preservation deposit works unchanged.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ADMIN PANEL MOCK -->
+  <section class="section" style="padding:2.6rem 0 1.5rem;">
+    <span class="rubric">Admin panel</span> <span class="pstate planned">Planned</span>
+    <h2 style="margin:0.5rem 0 1.2rem;">Editors &amp; roles</h2>
+    <table class="metatable" style="margin-top:0.4rem;">
+      <tr><th style="white-space:nowrap;">Email</th><th>Role</th><th>Status</th><th>Last edit</th></tr>
+      <tr><td>m.hakal@example.edu</td><td>Administrator</td><td>Active</td><td>—</td></tr>
+      <tr><td>ra1@example.edu</td><td>Editor</td><td>Active</td><td>witness · BC 1</td></tr>
+      <tr><td>ra2@example.edu</td><td>Editor</td><td>Invited</td><td>—</td></tr>
+    </table>
+    <div style="margin-top:1.2rem;display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;opacity:0.75;pointer-events:none;">
+      <input type="text" value="new.editor@example.edu" style="flex:1;min-width:220px;font-family:var(--serif-body);font-size:1rem;padding:0.6rem 0.9rem;background:var(--paper-panel);border:1px dashed var(--ink-faint);border-radius:2px;color:var(--ink-soft);">
+      <span class="btn" style="border-style:dashed;">Grant editor rights</span>
+    </div>
+    <p class="srcline" style="margin-top:0.6rem;"><span class="pstate planned">Planned</span> Non-functional preview · access is granted/revoked by email; the public read-side exposes no write surface.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- EDITING FORM MOCK -->
+  <section class="section" style="padding:2.4rem 0;">
+    <span class="rubric">Record editor</span> <span class="pstate planned">Planned</span>
+    <h2 style="margin:0.5rem 0 1.2rem;">Authoring an attestation</h2>
+    <div class="planned-block">
+      <div class="ph"><span class="pstate planned">Planned</span><h4>Attestation · Person → Source</h4></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin-top:0.8rem;opacity:0.8;pointer-events:none;">
+        <label style="display:block;"><span class="rubric" style="letter-spacing:0.12em;">Person</span><br><input type="text" value="Mahāprajāpatī Gautamī" style="width:100%;font-family:var(--serif-body);padding:0.5rem 0.8rem;background:var(--paper);border:1px dashed var(--ink-faint);border-radius:2px;"></label>
+        <label style="display:block;"><span class="rubric" style="letter-spacing:0.12em;">Source witness</span><br><input type="text" value="Bajaur fragment 1 (BC 1)" style="width:100%;font-family:var(--serif-body);padding:0.5rem 0.8rem;background:var(--paper);border:1px dashed var(--ink-faint);border-radius:2px;"></label>
+        <label style="display:block;grid-column:1 / span 2;"><span class="rubric" style="letter-spacing:0.12em;">Claim</span><br><textarea rows="2" style="width:100%;font-family:var(--serif-body);padding:0.5rem 0.8rem;background:var(--paper);border:1px dashed var(--ink-faint);border-radius:2px;">Offers a pair of robes to the Buddha; he redirects the gift to the saṅgha, and the order of nuns is named among the fields of merit.</textarea></label>
+        <label style="display:block;"><span class="rubric" style="letter-spacing:0.12em;">Confidence</span><br><input type="text" value="High · named in the text" style="width:100%;font-family:var(--serif-body);padding:0.5rem 0.8rem;background:var(--paper);border:1px dashed var(--ink-faint);border-radius:2px;"></label>
+        <label style="display:block;"><span class="rubric" style="letter-spacing:0.12em;">Citation</span><br><input type="text" value="Strauch 2008 / 2017; Strauch in Collett (ed.) 2013" style="width:100%;font-family:var(--serif-body);padding:0.5rem 0.8rem;background:var(--paper);border:1px dashed var(--ink-faint);border-radius:2px;"></label>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:0.6rem;opacity:0.75;pointer-events:none;">
+        <span class="btn primary" style="border-style:dashed;">Save &amp; commit</span>
+        <span class="btn" style="border-style:dashed;">Preview record</span>
+      </div>
+      <p class="srcline" style="margin-top:0.8rem;">On save, this record serializes to a structured file and is committed to the data repository — versioned, attributable, and ready for the external-repository deposit.</p>
+    </div>
+    <p class="srcline"><a href="/person/CAFMTA-PER-0001">See how a saved attestation renders on the public person record →</a></p>
+  </section>
+
+  <div class="provenance">
+    <span class="rubric">Why this is held for future development</span>
+    <ul>
+      <li>The public read-side needs no editing UI to be useful — the discovery layer runs without it.</li>
+      <li>The authoring &amp; admin layer is real engineering (identity, roles, a Git-backed write path); it is built out alongside the scholarly content the research team produces.</li>
+      <li>Because saved edits land as standards-compliant files, the preservation deposit and DOIs work exactly as they do for harvested data — this component changes <em>how</em> content is entered, not <em>what</em> is stored.</li>
+    </ul>
+  </div>
+
+</main>
+
+</BaseLayout>

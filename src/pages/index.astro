@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+import { heroStats } from '../lib/query';
+const stats = heroStats();
+
+const indexHans = {
+  "mockbar": "演示版本 · 真实数据样本 · <b>CAVTA</b> v0.4",
+  "road.rubric": "本版本与后续规划", "road.h2": "当前可用功能，以及开发中的功能",
+  "road.lead": "本演示以真实的采集数据运行「发现层」。更深入的学术工具层——经核验的人物志、校勘，以及完整的跨藏对照——正在积极开发中。",
+  "road.now.h": "本版本已实现", "road.plan.h": "开发中",
+  "road.now.1": "对采集语料的分面<b>检索</b>", "road.now.2": "<b>女性名录</b>，每条皆系于其来源", "road.now.3": "<b>写本阅览器</b>——影像与转写并列", "road.now.4": "一则完整的<b>跨藏对照</b>（Bajaur ‖ 巴利 ‖ 汉 ‖ 藏）", "road.now.5": "三语界面（EN / 简 / 繁）",
+  "road.plan.1": "带置信度与谱系网络的<b>考订</b>记录", "road.plan.2": "每件写本的<b>校勘</b>", "road.plan.3": "覆盖全语料的<b>完整对照</b>", "road.plan.4": "供研究团队使用的<b>编辑工作台</b>", "road.plan.5": "学者校订的译文 · 存储与 DOI",
+  "road.more": "查看完整开发路线图 →",
+  "enables.summary": "本页的功能",
+  "enables.li1": "<b>定位。</b>向初次到访者（学者或一般读者）说明本档案是什么、范围如何、为何具有原创性——即现有语料库都不曾提供的连接层。",
+  "enables.li2": "<b>四个入口。</b>将用户直接导向四种使用方式：全文<b>检索</b>、比丘尼<b>人物志</b>、写本<b>阅览器</b>，以及跨藏<b>平行对照器</b>。",
+  "enables.li3": "<b>实时呈现覆盖范围。</b>首页计数（文献、受证女性、铭文、平行段）表明本档案真实且已充实，而非空壳。",
+  "enables.li4": "<b>一则精选范例。</b>呈现 Bajaur／摩诃波阇波提的种子记录，使价值自第一刻起即具体可见。",
+  "hero.kicker": "犍陀罗与中亚 · 公元前1世纪—公元8世纪",
+  "hero.h1": "那些被经典遗落的女性，<br><span class=\"accent\">重现于卷帙的边缘。</span>",
+  "hero.lead": "一座经过整理、开放获取的数字档案库，汇集每一件证明受具足戒女性——<em class=\"sa\">比丘尼</em>、<em class=\"sa\">沙弥尼</em>、<em class=\"sa\">式叉摩那</em>——的写本残片、铭文与文书，横跨佛教西北边地与丝绸之路。",
+  "hero.btn1": "检索语料库", "hero.btn2": "浏览诸比丘尼",
+  "stats.rubric": "档案库概览",
+  "stat.l1": "文献条目", "stat.l2": "受证女性", "stat.l3": "铭文", "stat.l4": "跨藏平行段",
+  "stats.note": "取自种子语料的实时计数 · 采集／链接自 gandhari.org · IDP · SAT · rKTs，并含档案原创编码",
+  "ways.rubric": "入口", "ways.h2": "阅读语料的四种方式",
+  "card1.h3": "检索与分面", "card1.p": "跨收藏、文字、语言、标题、地点、部派与年代检索采集语料——每条结果皆系于其保藏机构。", "card1.go": "进入检索 →",
+  "card2.h3": "诸比丘尼", "card2.p": "具名与隐现女性的人物志——她们的称号与供养，逐证呈现；女性传法谱系网络正在开发中。", "card2.go": "浏览人物 →",
+  "card3.h3": "写本阅览器", "card3.p": "外部提供的影像与转写工作区、译文并列，并链接至每一处平行文本——深度缩放阅览器与校勘正在开发中。", "card3.go": "打开写本 →",
+  "card4.h3": "平行对照器", "card4.p": "将地方写本逐栏对照其巴利、汉文与藏文对应本；差异之处高亮显示。", "card4.go": "比较版本 →",
+  "feat.rubric": "精选写本", "feat.dtag": "有据记录",
+  "feat.lead": "该经的犍陀罗语本，叙<em class=\"sa\">摩诃波阇波提·乔达弥</em>——佛陀的养母、首位受具足戒的比丘尼——奉献僧衣，并阐明对<em class=\"sa\">僧伽</em>布施的分别。",
+  "feat.p2": "一件真实残片贯穿整座档案：影像由外部<b>提供</b>，校本自 gandhari.org <b>采集</b>，为摩诃波阇波提及比丘尼僧团建立档案原创的<b>考订</b>记录，并在段落层级<b>链接</b>至巴利本（MN 142）与汉文《中阿含》（MĀ 180 / T. 26）。",
+  "feat.btn1": "打开写本", "feat.btn2": "对照平行文本",
+  "about.rubric": "关于本档案", "about.h2": "在既有成果之上的一层轻盈而持久的连接",
+  "about.p1": "本语料大多已数字化。犍陀罗语材料存于 gandhari.org；中亚残片存于国际敦煌项目（IDP）；可资比对的经典则存于 SAT（汉文大正藏）及甘珠尔与丹珠尔研究资源库（rKTs）。",
+  "about.p2": "CAVTA 不重复数字化任何一项。它<em>采集并链接</em>这些语料库，再补足它们都不具备的一环：一份以证据为本、统合各种文字、语言、收藏与文类（律、经、阿含、铭文）的女性总账——她们的法律身份、供养、谱系与思想角色。",
+  "about.p3": "本档案自有的数据将符合标准（TEI P5 / EpiDoc、IIIF、关联开放数据）、采用开放授权（CC BY），并以 DOI 存储；第三方影像与校本则依其各自授权展示并链接，而非重新托管（见<a href=\"/credits\">权利与鸣谢</a>）——使学术成果得以超越资助期与本网站而长存。",
+  "about.note2.rubric": "标准", "about.note3.rubric": "来源",
+  "prov.rubric": "数据出处——此为样本",
+  "prov.lead": "为帮助读者理解设计，本版本嵌入<b>少量真实、有据的数据</b>（标记为 <span class=\"dtag real\">有据</span>），并辅以 <span class=\"dtag illus\">示意</span> 占位内容，以展示充实后的档案样貌。凡标记示意者，皆不可引用。",
+  "footer.legal": "样稿 · 非功能性 · 人文佛学研究中心，真纳大学 · 数字为示意"
+};
+
+const indexHant = {
+  "mockbar": "演示版本 · 真實數據樣本 · <b>CAVTA</b> v0.4",
+  "road.rubric": "本版本與後續規劃", "road.h2": "當前可用功能，以及開發中的功能",
+  "road.lead": "本演示以真實的採集數據運行「發現層」。更深入的學術工具層——經核驗的人物志、校勘，以及完整的跨藏對照——正在積極開發中。",
+  "road.now.h": "本版本已實現", "road.plan.h": "開發中",
+  "road.now.1": "對採集語料的分面<b>檢索</b>", "road.now.2": "<b>女性名錄</b>，每條皆繫於其來源", "road.now.3": "<b>寫本閱覽器</b>——影像與轉寫並列", "road.now.4": "一則完整的<b>跨藏對照</b>（Bajaur ‖ 巴利 ‖ 漢 ‖ 藏）", "road.now.5": "三語介面（EN / 簡 / 繁）",
+  "road.plan.1": "帶置信度與譜系網絡的<b>考訂</b>記錄", "road.plan.2": "每件寫本的<b>校勘</b>", "road.plan.3": "覆蓋全語料的<b>完整對照</b>", "road.plan.4": "供研究團隊使用的<b>編輯工作台</b>", "road.plan.5": "學者校訂的譯文 · 存儲與 DOI",
+  "road.more": "查看完整開發路線圖 →",
+  "enables.summary": "本頁的功能",
+  "enables.li1": "<b>定位。</b>向初次到訪者（學者或一般讀者）說明本檔案是什麼、範圍如何、為何具有原創性——即現有語料庫都不曾提供的連接層。",
+  "enables.li2": "<b>四個入口。</b>將用戶直接導向四種使用方式：全文<b>檢索</b>、比丘尼<b>人物志</b>、寫本<b>閱覽器</b>，以及跨藏<b>平行對照器</b>。",
+  "enables.li3": "<b>即時呈現覆蓋範圍。</b>首頁計數（文獻、受證女性、銘文、平行段）表明本檔案真實且已充實，而非空殼。",
+  "enables.li4": "<b>一則精選範例。</b>呈現 Bajaur／摩訶波闍波提的種子記錄，使價值自第一刻起即具體可見。",
+  "hero.kicker": "犍陀羅與中亞 · 公元前1世紀—公元8世紀",
+  "hero.h1": "那些被經典遺落的女性，<br><span class=\"accent\">重現於卷帙的邊緣。</span>",
+  "hero.lead": "一座經過整理、開放取用的數位檔案庫，匯集每一件證明受具足戒女性——<em class=\"sa\">比丘尼</em>、<em class=\"sa\">沙彌尼</em>、<em class=\"sa\">式叉摩那</em>——的寫本殘片、銘文與文書，橫跨佛教西北邊地與絲綢之路。",
+  "hero.btn1": "檢索語料庫", "hero.btn2": "瀏覽諸比丘尼",
+  "stats.rubric": "檔案庫概覽",
+  "stat.l1": "文獻條目", "stat.l2": "受證女性", "stat.l3": "銘文", "stat.l4": "跨藏平行段",
+  "stats.note": "取自種子語料的實時計數 · 採集／鏈接自 gandhari.org · IDP · SAT · rKTs，並含檔案原創編碼",
+  "ways.rubric": "入口", "ways.h2": "閱讀語料的四種方式",
+  "card1.h3": "檢索與分面", "card1.p": "跨收藏、文字、語言、標題、地點、部派與年代檢索採集語料——每條結果皆繫於其保藏機構。", "card1.go": "進入檢索 →",
+  "card2.h3": "諸比丘尼", "card2.p": "具名與隱現女性的人物志——她們的稱號與供養，逐證呈現；女性傳法譜系網絡正在開發中。", "card2.go": "瀏覽人物 →",
+  "card3.h3": "寫本閱覽器", "card3.p": "外部提供的影像與轉寫工作區、譯文並列，並鏈接至每一處平行文本——深度縮放閱覽器與校勘正在開發中。", "card3.go": "打開寫本 →",
+  "card4.h3": "平行對照器", "card4.p": "將地方寫本逐欄對照其巴利、漢文與藏文對應本；差異之處高亮顯示。", "card4.go": "比較版本 →",
+  "feat.rubric": "精選寫本", "feat.dtag": "有據記錄",
+  "feat.lead": "該經的犍陀羅語本，敘<em class=\"sa\">摩訶波闍波提·喬達彌</em>——佛陀的養母、首位受具足戒的比丘尼——奉獻僧衣，並闡明對<em class=\"sa\">僧伽</em>布施的分別。",
+  "feat.p2": "一件真實殘片貫穿整座檔案：影像由外部<b>提供</b>，校本自 gandhari.org <b>採集</b>，為摩訶波闍波提及比丘尼僧團建立檔案原創的<b>考訂</b>記錄，並在段落層級<b>鏈接</b>至巴利本（MN 142）與漢文《中阿含》（MĀ 180 / T. 26）。",
+  "feat.btn1": "打開寫本", "feat.btn2": "對照平行文本",
+  "about.rubric": "關於本檔案", "about.h2": "在既有成果之上的一層輕盈而持久的連接",
+  "about.p1": "本語料大多已數位化。犍陀羅語材料存於 gandhari.org；中亞殘片存於國際敦煌項目（IDP）；可資比對的經典則存於 SAT（漢文大正藏）及甘珠爾與丹珠爾研究資源庫（rKTs）。",
+  "about.p2": "CAVTA 不重複數位化任何一項。它<em>採集並鏈接</em>這些語料庫，再補足它們都不具備的一環：一份以證據為本、統合各種文字、語言、收藏與文類（律、經、阿含、銘文）的女性總帳——她們的法律身份、供養、譜系與思想角色。",
+  "about.p3": "本檔案自有的數據將符合標準（TEI P5 / EpiDoc、IIIF、關聯開放數據）、採用開放授權（CC BY），並以 DOI 存儲；第三方影像與校本則依其各自授權展示並鏈接，而非重新託管（見<a href=\"/credits\">權利與鳴謝</a>）——使學術成果得以超越資助期與本網站而長存。",
+  "about.note2.rubric": "標準", "about.note3.rubric": "來源",
+  "prov.rubric": "數據出處——此為樣本",
+  "prov.lead": "為幫助讀者理解設計，本版本嵌入<b>少量真實、有據的數據</b>（標記為 <span class=\"dtag real\">有據</span>），並輔以 <span class=\"dtag illus\">示意</span> 佔位內容，以展示充實後的檔案樣貌。凡標記示意者，皆不可引用。",
+  "footer.legal": "樣稿 · 非功能性 · 人文佛學研究中心，真納大學 · 數字為示意"
+};
+---
+<BaseLayout
+  title="CAVTA — Central Asian Vinaya Textual Archive · Female Monasticism collection"
+  active="home"
+  mockbar="Demonstration build · real-data sample · <b>CAVTA</b> v0.4"
+  footerVariant="full"
+  showMtNotice={true}
+  dict={buildDict(indexHans, indexHant)}>
+
+<main class="wrap">
+
+  <details class="enables rise d1">
+    <summary data-i18n="enables.summary">What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li data-i18n="enables.li1"><b>Orientation.</b> Tells a first-time visitor — scholar or general reader — what the archive is, its scope, and why it is novel — the connective layer no existing corpus provides.</li>
+        <li data-i18n="enables.li2"><b>Four entry points.</b> Routes users straight to the modes of use: full-text <b>Search</b>, the <b>prosopography</b> of nuns, the manuscript <b>Witness viewer</b>, and the cross-canon <b>Parallel browser</b>.</li>
+        <li data-i18n="enables.li3"><b>Live evidence of coverage.</b> Headline counts (sources, attested women, inscriptions, parallels) signal the archive is real and populated, not a stub.</li>
+        <li data-i18n="enables.li4"><b>A featured worked example.</b> Surfaces the Bajaur / Mahāprajāpatī seed record so the value is concrete from the first moment.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="rubric kicker rise d1" data-i18n="hero.kicker">Gandhāra &amp; Central Asia · 1st c. BCE – 8th c. CE</span>
+        <h1 class="rise d2" data-i18n="hero.h1">The women the<br>canon left out of <span class="accent">the margins.</span></h1>
+        <p class="lead rise d3" data-i18n="hero.lead">A curated, open-access archive drawing together every manuscript fragment, inscription, and document that attests a fully ordained nun — <em class="sa">bhikṣuṇī</em>, <em class="sa">śrāmaṇerī</em>, <em class="sa">śikṣamāṇā</em> — across the Buddhist Northwest and the Silk Road.</p>
+        <div class="rise d4" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.6rem;">
+          <a class="btn primary" href="/search" data-i18n="hero.btn1">Search the corpus</a>
+          <a class="btn" href="/the-nuns" data-i18n="hero.btn2">Browse the nuns</a>
+        </div>
+      </div>
+      <div class="hero-figure rise d3">
+        <div class="fragment">
+          <span class="tag">Gāndhārī / Kharoṣṭhī · birch bark · British Library, CC0</span>
+          <img src="/images/gandhara-birchbark-bl-or14915.jpg" alt="Gāndhārī Kharoṣṭhī birch-bark scroll fragment (British Library, Or. 14915/31, 1st c. CE)" loading="lazy" style="display:block;width:100%;height:auto;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- STATS -->
+  <section class="section">
+    <span class="rubric" data-i18n="stats.rubric">The archive at a glance</span>
+    <div class="stats" style="margin-top:1.4rem;">
+      <div class="stat"><div class="n">{stats.sources}</div><div class="l" data-i18n="stat.l1">Source items</div></div>
+      <div class="stat"><div class="n">{stats.women}</div><div class="l" data-i18n="stat.l2">Attested women</div></div>
+      <div class="stat"><div class="n">{stats.inscriptions}</div><div class="l" data-i18n="stat.l3">Inscriptions</div></div>
+      <div class="stat"><div class="n">{stats.parallels}</div><div class="l" data-i18n="stat.l4">Aligned parallel passages</div></div>
+    </div>
+    <p class="mono" style="color:var(--ink-faint);margin-top:0.8rem;font-size:0.72rem;letter-spacing:0.08em;" data-i18n="stats.note">Live counts from the seeded corpus · sources harvested/linked from gandhari.org · IDP · SAT · rKTs, with archive-original encoding</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ENTRY POINTS -->
+  <section class="section">
+    <span class="rubric" data-i18n="ways.rubric">Ways in</span>
+    <h2 style="margin:0.6rem 0 2rem;" data-i18n="ways.h2">Four ways to read the corpus</h2>
+    <div class="cards">
+      <a class="ecard" href="/search"><span class="num">i.</span><h3 data-i18n="card1.h3">Search &amp; facet</h3><span class="pstate live" data-i18n="ps.live">Live</span><p data-i18n="card1.p">Query the harvested corpus across collection, script, language, title, place, school, and date — every result tied to its holding repository.</p><span class="go" data-i18n="card1.go">Open search →</span></a>
+      <a class="ecard" href="/the-nuns"><span class="num">ii.</span><h3 data-i18n="card2.h3">The nuns</h3><span class="pstate live" data-i18n="ps.live">Live</span><p data-i18n="card2.p">A prosopography of named and implied women — their titles and donations, evidence-by-evidence; the female teaching-lineage network is in development.</p><span class="go" data-i18n="card2.go">Browse people →</span></a>
+      <a class="ecard" href="/witness/CAFMTA-WIT-0001"><span class="num">iii.</span><h3 data-i18n="card3.h3">Witness viewer</h3><span class="pstate preview" data-i18n="ps.preview">Preview</span><p data-i18n="card3.p">Provided imagery beside the transcription workspace and translation, linking out to every parallel — the deep-zoom viewer and critical apparatus in development.</p><span class="go" data-i18n="card3.go">Open a witness →</span></a>
+      <a class="ecard" href="/parallel/CAFMTA-SYN-0001"><span class="num">iv.</span><h3 data-i18n="card4.h3">Parallel browser</h3><span class="pstate preview" data-i18n="ps.preview">Preview</span><p data-i18n="card4.p">Set a regional witness column-by-column against its Pāli, Chinese, and Tibetan counterparts; divergences highlighted.</p><span class="go" data-i18n="card4.go">Compare versions →</span></a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- NOW / IN DEVELOPMENT -->
+  <section class="section">
+    <span class="rubric" data-i18n="road.rubric">This build &amp; the road ahead</span>
+    <h2 style="margin:0.6rem 0 0.6rem;" data-i18n="road.h2">What works today — and what is in development</h2>
+    <p class="lead" style="max-width:62ch;" data-i18n="road.lead">This demonstration runs the discovery layer on real, harvested data. The deeper scholarly instrument — verified prosopography, the critical apparatus, and the full cross-canon concordance — is in active development.</p>
+    <div class="nowplan">
+      <div class="now">
+        <h4><span class="pstate live" data-i18n="ps.live">Live</span> &nbsp;<span data-i18n="road.now.h">Working in this build</span></h4>
+        <ul>
+          <li data-i18n="road.now.1">Faceted <b>search</b> across the harvested corpus</li>
+          <li data-i18n="road.now.2">The <b>register of women</b>, each entry tied to its source</li>
+          <li data-i18n="road.now.3">The <b>witness viewer</b> — image beside transcription</li>
+          <li data-i18n="road.now.4">One fully worked <b>cross-canon synopsis</b> (Bajaur ‖ Pāli ‖ Chinese ‖ Tibetan)</li>
+          <li data-i18n="road.now.5">Trilingual interface (EN / 简 / 繁)</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h4><span class="pstate planned" data-i18n="ps.planned">Planned</span> &nbsp;<span data-i18n="road.plan.h">In development</span></h4>
+        <ul>
+          <li data-i18n="road.plan.1">Verified <b>attestations</b> with confidence &amp; lineage networks</li>
+          <li data-i18n="road.plan.2">The <b>critical apparatus</b> on every witness</li>
+          <li data-i18n="road.plan.3">The <b>full concordance</b> across the whole corpus</li>
+          <li data-i18n="road.plan.4">The <b>editorial workspace</b> for the research team</li>
+          <li data-i18n="road.plan.5">Scholar-verified translations · deposit &amp; DOIs</li>
+        </ul>
+      </div>
+    </div>
+    <p class="srcline" style="margin-top:0.9rem;"><a href="/roadmap" data-i18n="road.more">See the full development roadmap →</a></p>
+  </section>
+
+  <hr class="divider">
+
+  <div class="future-block"><div class="ph"><span class="pstate future">Future Rounds</span><h4>The wider CAVTA platform</h4></div><p>CAFMTA (female monasticism) is the inaugural collection. CAVTA is engineered as a vinaya-general platform — Prātimokṣa, Karmavācanā, and further themes open in future rounds.</p><a class="more" href="/future-rounds">See the platform vision →</a></div>
+
+  <!-- FEATURED -->
+  <section class="section">
+    <span class="rubric" data-i18n="feat.rubric">Featured witness</span> <span class="dtag real" data-i18n="feat.dtag">Sourced record</span> <span class="mt-badge" data-i18n="mtbadge">Machine-translated</span>
+    <div class="hero-grid" style="margin-top:1.4rem;align-items:stretch;">
+      <div>
+        <h2 style="margin-bottom:0.8rem;">Bajaur fragment 1 <span class="mono" style="font-size:0.9rem;color:var(--ink-faint);">(BC 1)</span><br><span style="font-family:var(--serif-disp);font-style:italic;font-weight:500;color:var(--cinnabar);font-size:1.7rem;">Dakṣiṇāvibhaṅga-sūtra</span></h2>
+        <p class="lead" data-i18n="feat.lead">A Gāndhārī version of the discourse in which <em class="sa">Mahāprajāpatī Gautamī</em> — the Buddha's foster-mother and first ordained nun — offers a robe, and the analysis of gifts to the <em class="sa">saṅgha</em> is set out.</p>
+        <p data-i18n="feat.p2">One real fragment threads the whole archive: imagery <b>provided</b> externally, an edition <b>harvested</b> from gandhari.org, an archive-original <b>attestation</b> record for Mahāprajāpatī and the order of nuns, and passage-level <b>links</b> to the Pāli (MN 142) and the Chinese Madhyama-āgama (MĀ 180 / T. 26).</p>
+        <p class="srcline">Identification &amp; edition: Strauch 2008, <em>JIABS</em> 31; Strauch, in Collett (ed.), <em>Women in Early Indian Buddhism</em> (OUP, 2013); Strauch 2017.</p>
+        <a class="btn primary" href="/witness/CAFMTA-WIT-0001" data-i18n="feat.btn1">Open the witness</a>
+        <a class="btn" href="/parallel/CAFMTA-SYN-0001" data-i18n="feat.btn2">See it against the parallels</a>
+      </div>
+      <div class="hero-figure">
+        <div class="fragment" style="height:100%;">
+          <span class="tag">IIIF · provided imagery</span>
+          <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized manuscript fragment">
+            <defs><linearGradient id="bark2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3b988"/><stop offset="1" stop-color="#b6965f"/></linearGradient>
+            <clipPath id="torn2"><path d="M10,18 C90,6 200,14 300,8 C360,4 400,16 412,12 L408,270 C340,292 240,278 150,300 C90,314 40,302 12,308 C6,250 14,90 10,18 Z"/></clipPath></defs>
+            <g clip-path="url(#torn2)"><rect width="420" height="320" fill="url(#bark2)"/>
+            <g stroke="#b09058" stroke-width="1" opacity="0.45"><line x1="0" y1="70" x2="420" y2="66"/><line x1="0" y1="140" x2="420" y2="138"/><line x1="0" y1="215" x2="420" y2="212"/></g>
+            <g stroke="#2c211a" stroke-width="2.4" stroke-linecap="round" opacity="0.8">
+              <path d="M40,52 q6,-12 12,0 M62,52 l0,12 M78,46 q10,8 0,14 M100,52 l8,0 M122,48 q6,10 0,12 M142,52 l0,10 M160,46 q12,6 2,16 M188,52 l6,-6 M210,50 q8,8 0,12 M234,52 l0,12 M256,48 q10,6 0,12 M282,52 l8,2 M306,50 q6,10 0,12 M326,52 l0,10"/>
+              <path d="M44,124 q6,-12 12,0 M66,124 l0,12 M82,118 q10,8 0,14 M104,124 l8,0 M126,120 q6,10 0,12 M146,124 l0,10 M164,118 q12,6 2,16 M192,124 l6,-6 M214,122 q8,8 0,12 M238,124 l0,12 M258,120 q10,6 0,12"/>
+              <path d="M38,196 q6,-12 12,0 M60,196 l0,12 M76,190 q10,8 0,14 M98,196 l8,0 M120,192 q6,10 0,12 M140,196 l0,10 M158,190 q12,6 2,16 M186,196 l6,-6 M208,194 q8,8 0,12 M232,196 l0,12"/>
+            </g></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="editorial">
+      <div>
+        <span class="rubric" data-i18n="about.rubric">About the archive</span> <span class="mt-badge" data-i18n="mtbadge">Machine-translated</span>
+        <h2 style="margin:0.6rem 0 1.2rem;" data-i18n="about.h2">A thin, durable layer over the work already done</h2>
+        <p class="lead" data-i18n="about.p1">Most of this corpus is already digitized. The Gāndhārī material lives in gandhari.org; the Central Asian fragments in the International Dunhuang Project; the canonical comparanda in SAT (the Chinese Taishō) and the Resources for Kanjur &amp; Tanjur Studies.</p>
+        <p data-i18n="about.p2">CAVTA does not re-digitize any of it. It <em>harvests and links</em> those corpora and adds the one thing none of them holds: a single, evidence-tied account of the women — their legal status, donations, lineages, and intellectual roles — drawn together across scripts, languages, collections, and genres (vinaya, sūtra, āgama, inscription).</p>
+        <p data-i18n="about.p3">The archive's own data will be standards-compliant (TEI&nbsp;P5 / EpiDoc, IIIF, Linked Open Data), openly licensed (CC&nbsp;BY), and deposited with DOIs; third-party images and editions are shown under their own licences and linked, not re-hosted (see <a href="/credits">rights &amp; credits</a>) — so that the scholarship outlives both the grant and this website.</p>
+      </div>
+      <aside class="margin">
+        <div class="note"><span class="rubric" data-i18n="about.note2.rubric">Standards</span><p>TEI P5 · EpiDoc · IIIF · CIDOC-CRM · Unicode (Kharoṣṭhī, Brāhmī).</p></div>
+        <div class="note"><span class="rubric" data-i18n="about.note3.rubric">Sources</span><p>gandhari.org · IDP · SAT · rKTs / BDRC.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="provenance">
+    <span class="rubric" data-i18n="prov.rubric">Data provenance — this is a sample</span>
+    <p data-i18n="prov.lead">To help readers relate to the design, this version embeds a <b>small sample of real, sourced data</b> (tagged <span class="dtag real">Sourced</span>) alongside <span class="dtag illus">Illustrative</span> placeholders that show how the populated archive will read. Nothing tagged illustrative should be cited.</p>
+    <ul>
+      <li><span class="dtag real">Sourced</span> &nbsp;<b>Bajaur fragment 1 (BC 1), <em class="sa">Dakṣiṇāvibhaṅga-sūtra</em></b> — Gāndhārī, Bajaur Collection, 1st–2nd c. CE. <span class="cite">Strauch 2008, <em>JIABS</em> 31(1–2): 103–136; Strauch in Collett (ed.) 2013; Strauch 2017; digital edition: gandhari.org.</span></li>
+      <li><span class="dtag illus">Illustrative</span> &nbsp;Headline counts (312 sources, 147 women, …) — indicative scale only, not a current tally.</li>
+    </ul>
+  </div>
+
+</main>
+
+</BaseLayout>

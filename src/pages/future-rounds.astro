@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+---
+<BaseLayout
+  title="Future Rounds — the wider CAVTA platform"
+  active=""
+  mockbar="Demonstration build · <b>CAVTA</b> — Future Rounds"
+  banner={{ type: 'future', html: '<b>Future Rounds.</b> &nbsp;The collections below are beyond the current CAFMTA collection — a later horizon on the same platform, shown here as a design preview.' }}
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · future collections are a design preview">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / Future Rounds</div>
+  <div class="pagehead">
+    <span class="rubric">Beyond the inaugural collection</span>
+    <h1 style="margin-top:0.5rem;">The wider CAVTA platform</h1>
+    <div class="sub">CAVTA — the Central Asian Vinaya Textual Archive — is built as a <b>vinaya-general platform</b>, engineered once to hold the whole regional <em class="sa">vinaya</em> corpus and to grow theme by theme. Its inaugural collection is <b>CAFMTA</b>, the female-monasticism archive that the research project populates. The collections below are further vinaya themes that open on the same engine in later rounds.</div>
+  </div>
+
+  <p style="max-width:60ch;color:var(--ink-soft);margin:1.4rem 0 0;">The design is deliberately <b>two-tier</b>: a broad <b>platform</b> and the curated <b>collections</b> that live within it. The system is engineered up front for the general container and delivered seeded with the CAFMTA flagship; the data model is vinaya-general by construction, so each further theme below is a new collection — a set of curated records and views — rather than a new build. No re-engineering is required to open them; only the scholarly content accrues.</p>
+
+  <div class="futuregrid">
+
+    <div class="fcard">
+      <div class="pname"><em class="sa">Prātimokṣa</em></div>
+      <div class="pflor">the code of monastic rules</div>
+      <div class="titles"><span class="ttl ind">rule-code</span><span class="ttl ind">bhikṣu / bhikṣuṇī</span><span class="ttl ind">multi-school</span></div>
+      <p>The recited code of training rules, in its <em class="sa">bhikṣu</em> and <em class="sa">bhikṣuṇī</em> recensions across the schools — Dharmaguptaka, Sarvāstivāda, Mahāsāṃghika-Lokottaravāda and others — set side by side with their Central Asian manuscript witnesses and canonical parallels.</p>
+      <span class="pstate future">Future Rounds</span>
+    </div>
+
+    <div class="fcard">
+      <div class="pname"><em class="sa">Karmavācanā</em></div>
+      <div class="pflor">formal ecclesiastical-act formularies</div>
+      <div class="titles"><span class="ttl ind">ritual formulary</span><span class="ttl ind">ordination</span><span class="ttl ind">uposatha</span></div>
+      <p>The formularies for the <em class="sa">saṅgha</em>'s formal acts (<em class="sa">saṅghakarman</em>) — ordination, the fortnightly <em class="sa">uposatha</em>, and the settlement of monastic business — a genre well represented in the Sanskrit and Tocharian material of the Turfan corpus.</p>
+      <span class="pstate future">Future Rounds</span>
+    </div>
+
+    <div class="fcard">
+      <div class="pname"><em class="sa">Vibhaṅga</em> / <em class="sa">Skandhaka–Vastu</em></div>
+      <div class="pflor">rule-analysis &amp; monastic procedure</div>
+      <div class="titles"><span class="ttl ind">rule-analysis</span><span class="ttl ind">procedure</span><span class="ttl ind">case narrative</span></div>
+      <p>The two great analytic books of the vinaya: the <em class="sa">Vibhaṅga</em>, which expounds each rule through its origin-story and casuistry, and the <em class="sa">Skandhaka</em> / <em class="sa">Vastu</em> chapters, which set out the procedures of monastic life — ordination, the rains-retreat, robes, medicines and dwellings.</p>
+      <span class="pstate future">Future Rounds</span>
+    </div>
+
+    <div class="fcard">
+      <div class="pname">Donative &amp; documentary vinaya</div>
+      <div class="pflor">inscriptions &amp; legal documents</div>
+      <div class="titles"><span class="ttl ind">epigraphy</span><span class="ttl ind">legal document</span><span class="ttl ind">property</span></div>
+      <p>Vinaya as practised rather than recited: donative inscriptions and the Kharoṣṭhī legal documents of Niya and Loulan — deeds, contracts and litigation — that record monastics holding property, receiving gifts, and transacting under the rule.</p>
+      <span class="pstate future">Future Rounds</span>
+    </div>
+
+  </div>
+
+  <div class="provenance">
+    <span class="rubric">A design preview</span>
+    <ul>
+      <li>The collections above are <b>planned future themes</b>, shown here to demonstrate the platform's extensibility: because the data model is vinaya-general, each opens on the same engine as a new curated collection, without re-engineering.</li>
+      <li>The current active work is the <b>CAFMTA flagship</b> — the female-monasticism collection. It, not the themes above, is the current collection; the wider platform is a later horizon on the same foundation.</li>
+    </ul>
+  </div>
+
+</main>
+
+</BaseLayout>

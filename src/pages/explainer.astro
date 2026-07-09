@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+---
+<BaseLayout
+  title="What we are building — a walkthrough · CAVTA"
+  active=""
+  mockbar="Plain-language walkthrough · <b>CAVTA</b> — what the website is and does"
+  footerVariant="minimal"
+  footerLegal="Plain-language walkthrough · Humanistic Buddhism Research Centre, Quaid-i-Azam University"
+  dict={buildDict()}>
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / Walkthrough</div>
+  <div class="pagehead">
+    <span class="rubric">A companion to the proposal</span>
+    <h1 style="margin-top:0.5rem;">What we are building</h1>
+    <div class="sub">A plain-language tour of the website — what it is, what a reader does, and what it asks of you. No technical background assumed.</div>
+  </div>
+
+  <!-- IN ONE PARAGRAPH -->
+  <section class="section" style="padding-top:3rem;">
+    <span class="rubric">In one paragraph</span>
+    <p class="lead" style="margin-top:1rem;">We are building a public website that gathers, in one place, the manuscript fragments, inscriptions, and documents that bear on the vinaya — the monastic law — and makes them readable, searchable, and comparable across languages.</p>
+    <p>It starts from your own subject: every surviving fragment that attests an ordained nun (<em class="sa">bhikṣuṇī</em>, <em class="sa">śrāmaṇerī</em>, <em class="sa">śikṣamāṇā</em>) in Gandhāra and Central Asia. From that core it grows outward to the wider vinaya corpus by the same method. The material itself mostly already exists in digital form, scattered across separate projects; what does not yet exist anywhere — and what this site provides — is the layer that ties it together: a single account of each text, each witness, and each woman, with every regional reading set beside its Pāli, Chinese, and Tibetan parallels.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- A WALK THROUGH THE SITE -->
+  <section class="section">
+    <span class="rubric">A walk through the site</span>
+    <h2 style="margin:0.6rem 0 1.4rem;">Imagine opening the site for the first time</h2>
+
+    <div class="cards" style="margin-bottom:2.4rem;">
+      <div class="ecard"><span class="num">i.</span><h3>The front page</h3><p>A short statement of what the archive is and who it serves, four clear doors into the material, and a running count of what it holds — sources, attested women, inscriptions, parallels — so a visitor sees at once that it is real and populated. One worked example (the Bajaur <em class="sa">Dakṣiṇāvibhaṅga-sūtra</em>, with Mahāprajāpatī Gautamī and the order of nuns) is featured to make the value concrete from the first moment.</p></div>
+      <div class="ecard"><span class="num">ii.</span><h3>Search</h3><p>A single search box with filters down the side: collection, script, language, title, place, school, date. A reader can ask for every Kharoṣṭhī document from Niya that mentions a nun, and get a clean list — each result tied to the repository that holds it. Today that question requires knowing four or five separate websites; here it is one query.</p></div>
+      <div class="ecard"><span class="num">iii.</span><h3>The Nuns</h3><p>A prosopography — a biographical register of the women themselves. For each: her titles (<em class="sa">upādhyāyinī</em>, <em class="sa">sārdhavihāriṇī</em>, <em class="sa">dharmabhāṇikā</em>…), her donations, her teacher–pupil and companion ties, and the lineages that connect them. Every statement is tied to the evidence that attests it — and contested or fragmentary evidence is shown honestly as such.</p></div>
+      <div class="ecard"><span class="num">iv.</span><h3>Witnesses</h3><p>The manuscript viewer. A reader sees the image of the fragment beside its transcription, with the apparatus, a translation, and links out to every parallel and every person it attests. Where the imaging team supplies it, the image can be examined closely (including multispectral layers); where they don't, image and transcription sit side by side.</p></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- THE CONCORDANCE -->
+  <section class="section">
+    <span class="rubric">Parallels — the concordance</span>
+    <h2 style="margin:0.6rem 0 1rem;">The comparative heart of the site</h2>
+    <div class="editorial">
+      <div>
+        <p class="lead">This is the part closest to your own argument. A regional witness is set out column by column against its counterparts in the other canons — Gāndhārī beside Pāli beside Chinese beside Tibetan — passage by passage.</p>
+        <p>Where a version adds, omits, or recasts a passage — above all, where it treats the order of nuns differently — the difference is highlighted, so a reader can <em>see</em> it rather than reconstruct it from footnotes.</p>
+        <p>Two columns make this scholarly rather than merely illustrative:</p>
+        <ul>
+          <li><b>Critical notes</b> — for each passage, the editorial observations: a damaged reading, a conjecture, a variant, a point of disagreement among editors. This is where the philology lives.</li>
+          <li><b>Source</b> — for each reading, exactly which edition and which line it comes from, so every cell is citable and checkable. Nothing on the page floats free of its authority.</li>
+        </ul>
+      </div>
+      <aside class="margin">
+        <div class="note"><span class="rubric">See it live</span><p>The <a href="/parallel/CAFMTA-SYN-0001">Parallels page</a> shows the Dakṣiṇāvibhaṅga set across four witnesses.</p></div>
+        <div class="note"><span class="rubric">Citable</span><p>Every cell carries its critical note and its source line — the page is built to be quoted.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHO CAN DO WHAT -->
+  <section class="section">
+    <span class="rubric">Who can do what</span>
+    <h2 style="margin:0.6rem 0 1.4rem;">Open to read, closed to write</h2>
+    <div class="cards">
+      <div class="ecard"><span class="num">·</span><h3>The public</h3><p>Anyone reads everything, freely, with no account and no login. The whole point is wide access — the site is meant to be the first place a reader turns for vinaya fragments and vinaya research.</p></div>
+      <div class="ecard"><span class="num">·</span><h3>You and your team</h3><span class="pstate planned">Planned</span><p>Authorized scholars log in to an editorial panel and do the actual scholarly work: enter transcriptions, write the critical notes, record an attestation, correct a reading, link a parallel. No one outside the editorial circle can alter the record.</p><span class="go" style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--cinnabar);"><a href="/editorial">Preview the editorial workspace →</a></span></div>
+    </div>
+    <p style="margin-top:1.6rem;">So the site is open to all to <em>read</em>, and closed to a vetted few to <em>write</em>. The scholarship stays in your hands; the access does not.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHAT IT DOES THAT OTHERS DON'T -->
+  <section class="section">
+    <span class="rubric">Why it is novel</span>
+    <h2 style="margin:0.6rem 0 1rem;">What it does that existing sites do not</h2>
+    <div class="editorial">
+      <div>
+        <p class="lead">The Gāndhārī material is already digitized (gandhari.org); the Central Asian fragments largely so (the International Dunhuang Project); the canonical comparanda fully so (SAT for the Chinese Taishō, the Kanjur/Tanjur resources). We do not re-key any of it.</p>
+        <p>We harvest and link to it, and add the one thing none of those projects holds:</p>
+        <ul>
+          <li>the evidence drawn <b>together across scripts, languages, collections, and genres</b> (vinaya, sūtra, āgama, inscription);</li>
+          <li>the <b>women</b> assembled into a single register, each claim tied to its source;</li>
+          <li>the <b>passage-level concordance</b> that lets a regional vinaya witness be read directly against the standard canons.</li>
+        </ul>
+        <p>That connective layer is precisely the instrument your research needs — and once it exists for the bhikṣuṇī material, it serves the whole vinaya field, which is why the site can credibly become the leading place to go for vinaya fragments and vinaya research.</p>
+      </div>
+      <aside class="margin">
+        <div class="note"><span class="rubric">Reuses</span><p>gandhari.org · IDP · SAT · rKTs / BDRC — harvested and linked, not re-typed.</p></div>
+        <div class="note"><span class="rubric">Adds</span><p>The connective and analytical layer no single corpus provides.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHAT IT ASKS OF YOU -->
+  <section class="section">
+    <span class="rubric">What the project asks of you</span>
+    <h2 style="margin:0.6rem 0 1rem;">The system holds the structure; your team brings the judgement</h2>
+    <p class="lead">The website itself is built quickly and at low cost. What makes it valuable is the scholarship that flows into it — the readings, identifications, critical notes, and parallels that you and your team supply over the life of the grant.</p>
+    <p>The system harvests the raw material and holds the structure; your team provides the judgement. Everything you enter is stored in open, standard formats and deposited, with permanent identifiers, in an external repository — so the work is citable, survives the grant, and remains yours.</p>
+  </section>
+
+</main>
+
+</BaseLayout>

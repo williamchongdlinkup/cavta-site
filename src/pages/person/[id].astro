@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildDict } from '../../i18n/chrome';
+import { persons } from '../../data';
+import { attestationsForPerson, lineageForPerson, titleTermsForPerson, sourceById } from '../../lib/query';
+import type { Person } from '../../lib/types';
+
+export function getStaticPaths() {
+  return persons.map((p) => ({ params: { id: p.id }, props: { person: p } }));
+}
+
+const { person } = Astro.props as { person: Person };
+const atts = attestationsForPerson(person.id);
+
+// Resolve each attestation to a clickable path to its evidence.
+// Prefer an explicit source_link (exemplars), else the source record's stable
+// external URL (e.g. the gandhari.org CKI catalogue), else its witness viewer.
+const attRows = atts.map((a) => {
+  const src = a.source_id ? sourceById(a.source_id) : undefined;
+  const label = a.source_label ?? src?.label ?? null;
+  const href = a.source_link ?? src?.harvested_from?.url ?? (src?.witness_id ? `/witness/${src.witness_id}` : undefined);
+  const external = !!href && /^https?:\/\//.test(href);
+  const via = external && src?.harvested_from?.name ? src.harvested_from.name : undefined;
+  // Textual genre: explicit on the attestation, else derived where the material form
+  // implies it (an inscription / object is its own genre; a manuscript is not — it
+  // could carry any genre, so we only tag those when stated).
+  const genre = a.genre ?? (src?.source_type === 'inscription' ? 'inscription' : src?.source_type === 'object' ? 'object' : undefined);
+  return { a, label, href, external, via, holding: src?.holding, english: a.english_ref ?? src?.english_ref, edition: a.edition_ref, genre };
+});
+const lin = lineageForPerson(person.id);
+const terms = titleTermsForPerson(person);
+const sourced = person.data_status === 'sourced';
+const isPreview = person.pstate === 'preview';
+const nf = person.name_forms ?? {};
+
+const subParts: string[] = [];
+if (nf.sanskrit) subParts.push(`Sanskrit <em>${nf.sanskrit}</em>`);
+if (nf.pali) subParts.push(`Pāli <em>${nf.pali}</em>`);
+if (nf.gandhari) subParts.push(`Gāndhārī <em>${nf.gandhari}</em>`);
+if (nf.chinese) subParts.push(`Chinese <em>${nf.chinese}</em>`);
+if (person.epithets) subParts.push(person.epithets);
+if (subParts.length === 0 && person.floruit) subParts.push(person.floruit);
+const subtitle = subParts.join(' · ');
+
+const confLabel = (c: string) => (c === 'high' ? 'High confidence' : c === 'probable' ? 'Probable' : 'Uncertain');
+const genreLabel = (g: string) => (g === 'object' ? 'Material object' : g.charAt(0).toUpperCase() + g.slice(1));
+
+// Distinct genres actually attested for this person — surfaced as an in-context
+// reminder that the collection is thematic (a person's record spans genres), not
+// vinaya-only. See project decision: "Vinaya is only part of the story."
+const genres = [...new Set(attRows.map((r) => r.genre).filter(Boolean) as string[])];
+
+// Separate primary Central Asian witnesses from synoptic parallels. A parallel
+// (claim_type 'parallel', e.g. the Chinese Madhyama-āgama) is a comparandum from
+// another transmission — cited to locate the Central Asian witness among its
+// parallels, NOT as Central Asian evidence in its own right. Grouping them keeps
+// the flat list from implying the Taishō/Pāli/Tibetan comparanda are CA material.
+const witnessRows = attRows.filter((r) => r.a.claim_type !== 'parallel');
+const parallelRows = attRows.filter((r) => r.a.claim_type === 'parallel');
+const attGroups = [
+  { key: 'witness', label: 'Central Asian witnesses', note: undefined as string | undefined, rows: witnessRows },
+  {
+    key: 'parallel',
+    label: 'Parallels in other recensions',
+    note: 'Comparanda from the Pāli, Chinese, or Tibetan transmissions — cited to locate the Central Asian witness among its parallels, not as Central Asian evidence in their own right.',
+    rows: parallelRows,
+  },
+].filter((g) => g.rows.length > 0);
+---
+<BaseLayout
+  title={`${person.headword} — CAVTA · Female Monasticism collection`}
+  active="nuns"
+  mockbar="Demonstration build · <b>CAVTA</b> — Person record (attestation model)"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · readings illustrative">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / <a href="/the-nuns">The Nuns</a> / {person.headword}</div>
+  <div class="pagehead">
+    <span class="rubric">Person record · {person.id}</span> <span class={sourced ? 'dtag real' : 'dtag illus'}>{sourced ? 'Sourced record' : 'Illustrative'}</span> {isPreview && <span class="pstate preview">Preview · one worked example</span>}
+    <h1 style="margin-top:0.5rem;">{person.headword}</h1>
+    {subtitle && <div class="sub" set:html={subtitle}></div>}
+    {terms.length > 0 && <div class="titles" style="margin-top:0.9rem;">{terms.map((t) => <span class="ttl">{t}</span>)}</div>}
+  </div>
+
+  <details class="enables">
+    <summary>What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li><b>Evidence, not assertion.</b> Built on the attestation (factoid) model: every claim about the person is bound to the source that attests it, with a confidence rating — the standard for honest prosopography of fragmentary material.</li>
+        <li><b>Traceability.</b> Each attestation carries its citation, and links to its source where a digital witness or catalogue entry exists — so a reader can verify the reading.</li>
+        <li><b>Lineage reconstruction.</b> Where inscriptions preserve them, female teacher–pupil networks (<em class="sa">upādhyāyinī</em> → <em class="sa">sārdhavihāriṇī</em>) are made visible — the project's argument for autonomous female transmission.</li>
+        <li><b>Marginalia.</b> Editorial glosses sit in the margin, mirroring a printed critical edition.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="editorial" style="margin-top:2rem;">
+
+    <div>
+      {person.bio && <p class="lead">{person.bio}</p>}
+      {!person.bio && atts.length > 0 && <p class="lead">Attested in {atts.length} source{atts.length === 1 ? '' : 's'} below. On the attestation model, every claim is bound to the evidence that attests it, with a confidence rating.</p>}
+
+      {lin.length > 0 && (
+        <>
+          <span class="rubric">Lineage network</span> <span class="pstate planned">Planned</span>
+          <div class="lineage">
+            <svg viewBox="0 0 620 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic lineage diagram">
+              <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9a5d18"/></marker></defs>
+              <g stroke="#9a5d18" stroke-width="1.6" marker-end="url(#arrow)" fill="none" opacity="0.85"><path d="M188,55 C260,55 270,55 330,55"/></g>
+              <g font-family="EB Garamond, serif">
+                <g><rect x="28" y="37" width="160" height="36" rx="3" fill="#a4382a"/><text x="108" y="60" text-anchor="middle" fill="#f0e7d3" font-size="14">{person.headword}</text></g>
+                <g><rect x="330" y="37" width="262" height="36" rx="3" fill="#f7f0e1" stroke="#231b11"/><text x="461" y="60" text-anchor="middle" fill="#231b11" font-size="13">{lin[0].object_label}</text></g>
+              </g>
+              <text x="245" y="47" fill="#7a6e57" font-size="9" font-family="IBM Plex Mono, monospace">{lin[0].relation}</text>
+            </svg>
+            <p class="mono" style="font-size:0.7rem;color:var(--ink-faint);margin:0.4rem 0 0;">Schematic only. The graph component (in future development) will render <em>attested</em> female teacher–pupil chains (<em class="sa">upādhyāyinī → sārdhavihāriṇī</em>) once epigraphic records are encoded; the founding relation shown here follows the canonical tradition.</p>
+          </div>
+        </>
+      )}
+
+      {atts.length > 0 && (
+        <>
+          <span class="rubric" style="display:block;margin-top:2rem;">Attestations <span style="color:var(--ink-faint);">· {atts.length} record{atts.length === 1 ? '' : 's'}</span></span> <span class={sourced ? 'dtag real' : 'dtag illus'}>{sourced ? 'Sourced' : 'Illustrative'}</span>
+          {genres.length > 1 && (
+            <p class="genre-scope mono">Gathered across genres — {genres.map(genreLabel).join(' · ')} — wherever the person is named. The vinaya is one part of this record, not its boundary.</p>
+          )}
+          {attGroups.map((g) => (
+            <>
+              {attGroups.length > 1 && (
+                <>
+                  <span class="rubric" style="display:block;margin-top:1.8rem;">{g.label} <span style="color:var(--ink-faint);">· {g.rows.length}</span></span>
+                  {g.note && <p class="genre-scope mono">{g.note}</p>}
+                </>
+              )}
+              {g.rows.map(({ a, label, href, external, via, holding, english, edition, genre }, i) => (
+                <div class="attestation">
+                  <div class="seq">{i + 1}</div>
+                  <div>
+                    <div class="src">
+                      {label && (href
+                        ? <a href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>{label}{external && <span class="ext"> ↗</span>}</a>
+                        : <span>{label}</span>)}
+                      {holding && <span class="hold"> · {holding}</span>}
+                      {via && <span class="hold"> · via {via}</span>}
+                      {edition?.url && <span class="hold"> · <a href={edition.url} target="_blank" rel="noopener">{edition.name}<span class="ext"> ↗</span></a></span>}
+                      {english?.url && <span class="hold"> · <a href={english.url} target="_blank" rel="noopener">{english.name}<span class="ext"> ↗</span></a></span>}
+                      {genre && <span class="gtag" title="Textual genre of the attesting source">{genreLabel(genre)}</span>}
+                    </div>
+                    <div class="claim">{a.claim}</div>
+                    <div class={a.confidence === 'uncertain' ? 'conf low' : 'conf'}><span class="dot"></span><a href="#conf-ratings" class="conf-def" title="What the confidence ratings mean">{confLabel(a.confidence)}</a>{a.confidence_note ? ` · ${a.confidence_note}` : ''}{a.citations && a.citations.length ? ` · ${a.citations.join('; ')}` : ''}</div>
+                  </div>
+                </div>
+              ))}
+            </>
+          ))}
+        </>
+      )}
+    </div>
+
+    <aside class="margin">
+      <div class="note"><span class="rubric">On the name</span><p>Records are filed under the headword; other attested name-forms (e.g. Gāndhārī, Sanskrit) are recorded on the record and shown above where available.</p></div>
+      <div class="note"><span class="rubric">Attestation model</span><p>Every statement is bound to a source and a confidence rating — fragmentary and contested evidence is shown honestly as such.</p></div>
+      <div class="note" id="conf-ratings"><span class="rubric">Confidence ratings</span><p>Assigned per attestation — to the individual claim, not the person — from the source itself:</p><ul class="conf-key"><li><b>High</b> — read directly in the source: the person is named, or the defining word is present in the text, and the reading is secure. Little or no inference.</li><li><b>Probable</b> — a sound but partly indirect reading: a restored or damaged passage, a well-supported identification, or a short interpretive step from what the source states.</li><li><b>Uncertain</b> — rests on a contested reading, a conjectural restoration, or a debated identification; shown so a reader can weigh it.</li></ul></div>
+      <div class="note"><span class="rubric">Linked authorities</span> <span class="pstate planned">Planned</span><p>Cross-links to external authorities (Pandit · Pelagios for place · canonical references) are planned.</p></div>
+      <div class="note"><span class="rubric">Export</span> <span class="pstate planned">Planned</span><p>Record export as TEI / RDF / JSON, with a stable URI under CC&nbsp;BY, is planned.</p></div>
+    </aside>
+
+  </div>
+
+  <div class="provenance">
+    <span class="rubric">Data provenance</span>
+    <ul>
+      <li><span class={sourced ? 'dtag real' : 'dtag illus'}>{sourced ? 'Sourced' : 'Illustrative'}</span> &nbsp;{person.headword} and {atts.length} attestation{atts.length === 1 ? '' : 's'} — {sourced ? 'each carries the citations shown above.' : 'a record-type placeholder, not for citation.'}</li>
+      {isPreview && <li><span class="dtag illus">Illustrative</span> &nbsp;The lineage diagram is schematic; the confidence-rating UI demonstrates the attestation model rather than a completed dataset.</li>}
+    </ul>
+  </div>
+
+</main>
+
+<style>
+  .gtag {
+    float: right;
+    margin-left: 0.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border: 1px solid #d8cdb5;
+    border-radius: 2px;
+    padding: 0.08rem 0.4rem;
+    white-space: nowrap;
+  }
+  .genre-scope {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin: 0.45rem 0 0;
+    max-width: 60ch;
+  }
+  .conf-def {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--ink-faint);
+    cursor: help;
+  }
+  .conf-def:hover { border-bottom-style: solid; }
+  .conf-key {
+    margin: 0.4rem 0 0;
+    padding-left: 1rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .conf-key li { margin-bottom: 0.4rem; }
+  #conf-ratings:target {
+    background: var(--paper-panel, #f3ecda);
+    box-shadow: 0 0 0 0.5rem var(--paper-panel, #f3ecda);
+    border-radius: 2px;
+  }
+</style>
+
+</BaseLayout>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+import { sources, places } from '../data';
+import { buildFacets } from '../lib/facets';
+import type { Source } from '../lib/types';
+
+const facets = buildFacets(sources);
+
+const placeName = (id?: string): string | undefined =>
+  id ? places.find((p) => p.id === id)?.name : undefined;
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const badgeClass = (t: string) => (t === 'manuscript' ? 'ms' : t === 'inscription' ? 'ep' : 'doc');
+
+function hrefFor(s: Source): string {
+  if (s.witness_id) return `/witness/${s.witness_id}`;
+  if (s.person_ids && s.person_ids.length) return `/person/${s.person_ids[0]}`;
+  return '#';
+}
+function metaFor(s: Source): string {
+  const langbits = [s.script, s.language].filter(Boolean).join(' / ');
+  const tail = [s.collection_name, langbits, s.palaeography_date, s.holding || s.harvested_from?.name]
+    .filter(Boolean).join(' · ');
+  return tail;
+}
+function searchText(s: Source): string {
+  return [s.label, s.snippet, s.collection_name, s.script, s.language, s.school,
+    s.holding, s.harvested_from?.name, placeName(s.place_id),
+    ...(s.title_terms ?? []), ...(s.citations ?? [])].filter(Boolean).join(' ').toLowerCase();
+}
+// Indexed fields that are NOT shown anywhere on the card (school, monastic
+// title/role, citations, place). When a query matches only one of these, the JS
+// surfaces it in a "matched in" line so the hit is never unexplained.
+function hiddenFields(s: Source): { k: string; v: string }[] {
+  const f: { k: string; v: string }[] = [];
+  if (s.school) f.push({ k: 'School', v: s.school });
+  if (s.title_terms?.length) f.push({ k: 'Title / role', v: s.title_terms.join(', ') });
+  const place = placeName(s.place_id);
+  if (place) f.push({ k: 'Place', v: place });
+  if (s.citations?.length) f.push({ k: 'Citation', v: s.citations.join(' · ') });
+  return f;
+}
+
+// thumbnails (decorative, no ids — safe to repeat)
+const barkThumb = `<svg viewBox="0 0 88 70" xmlns="http://www.w3.org/2000/svg"><rect width="88" height="70" fill="#c9ad7d"/><g stroke="#2c211a" stroke-width="1.6" stroke-linecap="round" opacity="0.8"><path d="M10,16 q3,-6 6,0 M22,16 l0,6 M32,12 q5,4 0,8 M46,16 l4,0 M58,14 q3,5 0,6 M70,16 l0,6"/><path d="M10,36 q3,-6 6,0 M22,36 l0,6 M32,32 q5,4 0,8 M46,36 l4,0 M58,34 q3,5 0,6 M70,36 l0,6"/><path d="M10,54 q3,-6 6,0 M22,54 l0,6 M32,50 q5,4 0,8 M46,54 l4,0"/></g></svg>`;
+const objThumb = `<svg viewBox="0 0 88 70" xmlns="http://www.w3.org/2000/svg"><rect width="88" height="70" fill="#bfa06c"/><g fill="#2c211a" opacity="0.62"><ellipse cx="44" cy="24" rx="11" ry="13"/><path d="M30,66 C30,46 58,46 58,66 Z"/></g></svg>`;
+
+const facetGroups = [
+  { key: 'type', label: 'Source type', values: facets.sourceType },
+  { key: 'collection', label: 'Collection', values: facets.collection },
+  { key: 'script', label: 'Script', values: facets.script },
+  { key: 'language', label: 'Language', values: facets.language },
+  { key: 'title', label: 'Title / role', values: facets.title },
+  { key: 'school', label: 'School', values: facets.school },
+];
+---
+<BaseLayout
+  title="Search — CAVTA · Female Monasticism collection"
+  active="search"
+  mockbar="Demonstration build · <b>CAVTA</b> — Search &amp; faceted browse"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · figures illustrative">
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/">Home</a> / Search</div>
+  <div class="pagehead"><h1>Search the corpus</h1><div class="sub" style="margin-top:0.6rem;"><span class="pstate live">Live</span> &nbsp;Functional in this build — live full-text and faceted discovery across the seeded corpus.</div></div>
+
+  <details class="enables">
+    <summary>What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li><b>One query across everything.</b> Full-text search over labels, descriptions, places, titles, and citations — in Roman transliteration.</li>
+        <li><b>Faceted narrowing.</b> Filter by source type, collection, script, language, monastic title/role, and school. Counts update live as facets combine.</li>
+        <li><b>Provenance on every hit.</b> Each result names its collection and holding, and is tagged Sourced or Illustrative, so a scholar can trace and cite it.</li>
+        <li><b>Direct routing.</b> Results lead into the witness viewer or a person record — search is the front door to the other modes.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="searchbar">
+    <input type="text" value="" placeholder="Search labels, people, places, titles, citations…" aria-label="Search the corpus">
+    <button class="btn primary" type="button">Search</button>
+  </div>
+
+  <div class="split">
+
+    <aside class="facets">
+      {facetGroups.map((g) => g.values.length > 0 && (
+        <div class="facetgroup">
+          <h4>{g.label}</h4>
+          {g.values.map((f) => (
+            <div class="facet" data-group={g.key} data-value={f.value} role="button" tabindex="0" aria-pressed="false">
+              <span><span class="box"></span>{f.value}</span><span class="ct">{f.count}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+      <div class="facetgroup">
+        <h4>Date <span class="pstate planned">Planned</span></h4>
+        <div class="mono" style="color:var(--ink-faint);font-size:0.78rem;" aria-hidden="true">1st c. BCE ▬▬▬●▬▬▬▬ 8th c. CE</div>
+        <div class="srcline" style="margin-top:0.4rem;">Range filtering is planned; dates are recorded per record but not yet selectable here.</div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="chips" id="search-chips"></div>
+      <div class="results-meta" id="results-count">{sources.length} records</div>
+
+      {sources.map((s) => {
+        const href = hrefFor(s);
+        const linked = href !== '#';
+        const Tag = linked ? 'a' : 'div';
+        return (
+        <Tag class={`result${linked ? '' : ' unlinked'}`}
+           {...(linked ? { href } : {})}
+           data-type={cap(s.source_type)}
+           data-collection={s.collection_name}
+           data-script={s.script ?? ''}
+           data-language={s.language ?? ''}
+           data-school={s.school ?? ''}
+           data-titles={(s.title_terms ?? []).join('|')}
+           data-fields={JSON.stringify(hiddenFields(s))}
+           data-text={searchText(s)}>
+          <div class="thumb" set:html={s.source_type === 'object' ? objThumb : barkThumb}></div>
+          <div>
+            <h3>{s.label} <span class={s.data_status === 'sourced' ? 'dtag real' : 'dtag illus'}>{s.data_status === 'sourced' ? 'Sourced' : 'Illustrative'}</span></h3>
+            <div class="meta"><span class={`badge ${badgeClass(s.source_type)}`}>{cap(s.source_type)}</span> {metaFor(s)}</div>
+            {s.snippet && <div class="snip">{s.snippet}</div>}
+            {s.licence && <div class="srcline" style="margin-top:0.3rem;">Licence: {s.licence}</div>}
+            {!linked && (
+              <div class="noviewer">
+                <span class="pstate planned">Viewer planned</span>
+                {s.harvested_from?.url && <a class="evlink" href={s.harvested_from.url} target="_blank" rel="noopener">{s.harvested_from.name} ↗</a>}
+                {s.english_ref?.url && <a class="evlink eng" href={s.english_ref.url} target="_blank" rel="noopener">{s.english_ref.name} ↗</a>}
+                <span class="srcline">No dedicated viewer yet — indexed &amp; citable here; the links above reach the source and an English reference.</span>
+              </div>
+            )}
+          </div>
+        </Tag>
+        );
+      })}
+
+      <div class="results-meta" id="no-results" style="display:none;">No records match — clear a filter to widen.</div>
+
+      <div class="provenance">
+        <span class="rubric">Data provenance</span>
+        <ul>
+          <li><span class="dtag real">Sourced</span> &nbsp;Records tagged Sourced are real and citable — Kharoṣṭhī donative &amp; reliquary inscriptions (with their CKI numbers), manuscripts, and objects — each with its publication on the record. Anchored by CKI 226, the reliquary of the nun Utaraya (<em>utaraya bhikhuṇi pradiṭhavati</em>; Salomon 1995b; Baums 2012).</li>
+          <li><span class="dtag illus">Illustrative</span> &nbsp;A few records are tagged Illustrative where a real collection exists but the specific nun-bearing folio/tablet could not be verified; they demonstrate the record type and are not for citation.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script is:inline src="/search-filter.js"></script>
+
+</BaseLayout>

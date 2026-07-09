@@ -1,0 +1,147 @@
+---
+import type { I18nDict } from '../i18n/chrome';
+
+export interface Props {
+  title: string;
+  description?: string;            // meta description + Open Graph; falls back to a site default
+  active?: string;                 // nav key: home|search|nuns|witness|parallel|roadmap|about
+  mockbar?: string;                // mockbar text (may contain <b>)
+  banner?: { type: 'planned' | 'future'; html: string } | null;
+  dict?: I18nDict | null;          // zh dictionaries for CAVTA_I18N (omit for EN-only pages)
+  footerVariant?: 'full' | 'minimal';
+  footerLegal?: string;            // minimal-footer legal line (EN)
+  showMtNotice?: boolean;          // render the machine-translation policy bar
+}
+
+const {
+  title,
+  description = 'CAVTA — a connective archive over the vinaya manuscripts of Gandhāra and Central Asia. Inaugural collection: female monasticism (CAFMTA) — the bhikṣuṇī gathered across scripts, languages, and collections, each attestation tied to its source.',
+  active = '',
+  mockbar = 'Demonstration build · <b>CAVTA</b>',
+  banner = null,
+  dict = null,
+  footerVariant = 'minimal',
+  footerLegal = 'Demonstration build',
+  showMtNotice = false,
+} = Astro.props;
+
+// Canonical + Open Graph URLs resolve against astro.config `site` — set that to the
+// real Railway domain at deploy so shared links carry an absolute URL and preview image.
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://cavta.example.com').href;
+const ogImage = new URL('/images/gandhara-birchbark-bl-or14915.jpg', Astro.site ?? 'https://cavta.example.com').href;
+
+const nav = [
+  { key: 'home', href: '/', label: 'Home', i18n: 'nav.home' },
+  { key: 'search', href: '/search', label: 'Search', i18n: 'nav.search' },
+  { key: 'nuns', href: '/the-nuns', label: 'The Nuns', i18n: 'nav.nuns' },
+  { key: 'witness', href: '/witness/CAFMTA-WIT-0001', label: 'Witnesses', i18n: 'nav.witness' },
+  { key: 'parallel', href: '/parallel/CAFMTA-SYN-0001', label: 'Parallels', i18n: 'nav.parallel' },
+  { key: 'roadmap', href: '/roadmap', label: 'Roadmap', i18n: 'nav.roadmap' },
+  { key: 'about', href: '/#about', label: 'About', i18n: 'nav.about' },
+];
+---
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <!-- Provisional-name demo with illustrative placeholder records — kept out of search
+       indexes for now. Remove this line + the robots.txt Disallow to allow indexing. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <meta name="theme-color" content="#a4382a" />
+  <!-- Open Graph / Twitter — for shared links -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CAVTA — Central Asian Vinaya Textual Archive" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <div class="mockbar"><span data-i18n="mockbar" set:html={mockbar}></span></div>
+
+  {banner && banner.type === 'planned' && <div class="planned-banner" set:html={banner.html}></div>}
+  {banner && banner.type === 'future' && <div class="future-banner" set:html={banner.html}></div>}
+
+  <header class="site">
+    <div class="nav">
+      <a class="brand" href="/">
+        <span class="mark">CAV<b>TA</b></span>
+        <span class="sub" data-i18n="brand.sub">Vinaya Textual Archive<br />working name · provisional</span>
+      </a>
+      <nav class="nav-links">
+        {nav.map((n) => <a href={n.href} class={active === n.key ? 'active' : undefined} data-i18n={n.i18n}>{n.label}</a>)}
+        <span class="langswitch" role="group" aria-label="Language / 语言">
+          <button type="button" data-setlang="en" class="active">EN</button>
+          <button type="button" data-setlang="zh-Hans">简</button>
+          <button type="button" data-setlang="zh-Hant">繁</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="collbar">
+    <div class="collbar-in">
+      <span class="cb-label" data-i18n="cb.label">Collection</span>
+      <nav class="cb-colls" aria-label="Collections / 专题">
+        <a class="cb-coll active" href="/" data-i18n="cb.fem">Female Monasticism <span class="cb-acro">CAFMTA</span></a>
+        <a class="cb-coll future" href="/future-rounds" data-i18n="cb.prat">Prātimokṣa <span class="cb-future">Future Rounds</span></a>
+        <a class="cb-coll future" href="/future-rounds" data-i18n="cb.karma">Karmavācanā <span class="cb-future">Future Rounds</span></a>
+        <a class="cb-coll future" href="/future-rounds" data-i18n="cb.more">+ further vinaya themes</a>
+      </nav>
+    </div>
+  </div>
+
+  {showMtNotice && <div class="mt-notice" data-i18n="mtnotice">Machine-translation notice</div>}
+
+  <slot />
+
+  {footerVariant === 'full' ? (
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <div class="fbrand">CAV<b>TA</b></div>
+            <p style="margin-top:0.6rem;max-width:40ch;" data-i18n="footer.desc">The Central Asian Vinaya Textual Archive (CAVTA — provisional name) — a platform for the vinaya manuscripts of Gandhāra &amp; Central Asia. Inaugural collection: Female Monasticism (CAFMTA), companion to the research project on the <em class="sa">bhikṣuṇī</em> in the Mahāyāna monastic order.</p>
+          </div>
+          <div><h4 data-i18n="footer.h.explore">Explore</h4><ul>
+            <li><a href="/search" data-i18n="nav.search">Search</a></li>
+            <li><a href="/the-nuns" data-i18n="nav.nuns">The nuns</a></li>
+            <li><a href="/witness/CAFMTA-WIT-0001" data-i18n="nav.witness">Witnesses</a></li>
+            <li><a href="/parallel/CAFMTA-SYN-0001" data-i18n="nav.parallel">Parallels</a></li>
+            <li><a href="/roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+            <li><a href="/future-rounds" data-i18n="nav.future">Future Rounds</a></li>
+          </ul></div>
+          <div><h4 data-i18n="footer.h.data">Data</h4><ul>
+            <li><a href="/roadmap" data-i18n="footer.link.tei">TEI / EpiDoc files</a> <span class="pstate planned" data-i18n="ps.planned">Planned</span></li>
+            <li><a href="/roadmap" data-i18n="footer.link.deposit">Deposit (Zenodo, DOI)</a> <span class="pstate planned" data-i18n="ps.planned">Planned</span></li>
+            <li><a href="/credits" data-i18n="footer.link.license">Rights &amp; credits</a></li>
+          </ul></div>
+        </div>
+        <div class="legal" data-i18n="footer.legal">Demonstration build · Humanistic Buddhism Research Centre, Quaid-i-Azam University · figures illustrative</div>
+      </div>
+    </footer>
+  ) : (
+    <footer class="site">
+      <div class="wrap"><div class="legal" style="border:0;padding:0;">{footerLegal} · <a href="/">back to home</a></div></div>
+    </footer>
+  )}
+
+</div>
+
+{dict && <script src="/i18n.js" is:inline></script>}
+{dict && <script is:inline set:html={`CAVTA_I18N(${JSON.stringify(dict)});`}></script>}
+</body>
+</html>

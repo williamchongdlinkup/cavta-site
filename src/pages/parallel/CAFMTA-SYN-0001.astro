@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildDict } from '../../i18n/chrome';
+import { parallelById } from '../../lib/query';
+
+const parallelHans = {
+  "mockbar": "演示版本 · <b>CAVTA</b> — 跨藏平行对照器",
+  "prev.h4": "完整对照", "prev.p": "此对照表已端到端完整制作，以证明方法可行。将段落层级的对齐扩展至全语料——每一地方写本对照其巴利、汉文与藏文平行本——正在积极开发中。", "prev.more": "查看开发路线图 →",
+  "crumb.parallels": "对照",
+  "head.synopsis": "对照表", "head.h1": "Dakṣiṇāvibhaṅga — 四本写本对照",
+  "head.sub": "将犍陀罗语地方写本逐段对照其巴利、汉文与藏文对应本",
+  "enables.summary": "本页的功能",
+  "enables.li1": "<b>将 §9.2 的承诺化为交互。</b>把每一个地方文本异本链接至汉文与藏文藏经中的对应段落——此处以并列对照表呈现，而非静态的互见清单。",
+  "enables.li2": "<b>让差异可见。</b>凡某一本就比丘尼相关段落有所增补、省略或改写者，即将该格高亮——使「地方性文本异读」一目了然。",
+  "enables.li3": "<b>段落层级链接，而非重新录入。</b>各栏依经典编号实时取自 SAT（汉文）、rKTs/BDRC（藏文）与 gandhari.org（犍陀罗语）——档案拥有的是对齐关系，而非文本本身。",
+  "enables.li4": "<b>论证的证据。</b>直接服务于研究课题：西北诸本如何以不同于通行藏经的方式处理比丘尼僧团。",
+  "chip.witness": "写本：Bajaur 残片 1 <b>▾</b>", "chip.align": "对齐方式：段落 <b>▾</b>", "chip.highlight": "高亮：差异 <b>✓</b>", "chip.add": "新增栏 <b>+</b>",
+  "chips.note": "「高亮：差异」可交互——点按即可显示或隐藏下方的差异底色。灰显的控件（写本、对齐方式、新增栏）为设计预览，在此版本中尚未启用。",
+  "src.sourced": "四本写本及其作为同一经之平行本的对应关系（BC 1 ‖ MN 142 ‖ MĀ 180 ‖ 根本说一切有部）与段落结构。",
+  "src.illus": "巴利文栏已依 SuttaCentral 录入；犍陀罗语、汉文与藏文的释读及英译仍待补。差异标记为示意性结构。",
+  "cell.src.pending": "释读待补", "cell.src.held": "释读暂缓（版权）", "cell.tr.pending": "英译（据校本）· 待录入",
+  "srckeep.label": "原始文献 · 不经机器翻译", "srckeep.note": "各写本释读保留其原文",
+  "gandhari.note": "犍陀罗语：写本为 Bajaur BC 1（Strauch 校订）——释读因版权待清理暂缓；栏首链接至 BC 1 记录。",
+  "chinese.note": "汉文：原文已依大正藏校核（中阿含經 瞿曇彌經／MĀ 180 · T. 1 no. 26 · 721c–723a）；英译采自 Anālayo、Bingenheimer 与 Bucknell《中阿含》第三卷（BDK，2022），依 CC BY-SA 4.0（转用须遵守相同方式共享）。",
+  "tibetan.note": "藏文：Śamathadeva《Abhidharmakośopāyikā-ṭīkā》（俱舍论释疏）中的经文引文（德格丹珠爾 Toh 4094 · ju 254a–257a；据 Anālayo 判定，非甘珠爾经文）。乌金体原文经 84000 原典阅览器自德格本转录并对齐各段——标注为草拟，待专家校核。尚无公开英译（整合译本编纂中）。",
+  "col.pericope": "段落", "col.gandhari": "犍陀罗语", "col.pali": "巴利语", "col.chinese": "汉文", "col.tibetan": "藏文",
+  "peri.1": "§1 缘起", "peri.2": "§2 施物", "peri.3": "§3 转施", "peri.4": "§4 比丘尼僧", "peri.5": "§5 布施分别", "peri.6": "§6 施之清净",
+  "legend.div": "与多数本相异", "legend.agree": "一致", "legend.absent": "<em style=\"color:var(--ink-faint);\">斜体浅色</em> = 该段缺失／节略",
+  "read.rubric": "释读对照表", "read.dtag": "示意性诠释", "read.h2": "对照表能让你看见什么",
+  "read.lead": "此视图的要旨在于比较：凡诸本对某段有所增补、省略或重新权衡者——尤其是<em class=\"sa\">比丘尼僧</em>作为福田的地位——其差异即变得可见且可征引。",
+  "read.p2": "这正是本研究项目意在记录的那类「地方性文本异读」。此处所示的具体差异为示意；在正式版本中，每一处皆由所征校本中的对应行支撑。",
+  "aside.sources.rubric": "来源", "aside.sources.p": "汉文依 T 编号取自 SAT；藏文依东北目录号取自 rKTs；犍陀罗语取自 gandhari.org。",
+  "aside.export.rubric": "导出", "aside.export.p": "对齐表可导出为 CSV / TEI 平行切分 · 附稳定 URI。",
+  "aside.caveat.rubric": "提示", "aside.caveat.p": "巴利文栏已注明出处（SuttaCentral，CC0）；其余各栏的释读与英译待补，每条将征引其校本。",
+  "prov.rubric": "数据出处",
+  "prov.sourced": "诸写本及其作为同一经之平行本的地位。",
+  "prov.illus": "巴利文栏已据 SuttaCentral 录入（巴利原文 · Bhikkhu Sujato 英译，均为 CC0）；犍陀罗语、汉文与藏文的释读及其据校本的英译尚未录入。段落对齐为已考订的框架；差异标记在考订前为示意。",
+  "footer.legal": "演示版本 · 对照为示意 · <a href=\"/\">返回首页</a>"
+};
+
+const parallelHant = {
+  "mockbar": "演示版本 · <b>CAVTA</b> — 跨藏平行對照器",
+  "prev.h4": "完整對照", "prev.p": "此對照表已端到端完整製作，以證明方法可行。將段落層級的對齊擴展至全語料——每一地方寫本對照其巴利、漢文與藏文平行本——正在積極開發中。", "prev.more": "查看開發路線圖 →",
+  "crumb.parallels": "對照",
+  "head.synopsis": "對照表", "head.h1": "Dakṣiṇāvibhaṅga — 四本寫本對照",
+  "head.sub": "將犍陀羅語地方寫本逐段對照其巴利、漢文與藏文對應本",
+  "enables.summary": "本頁的功能",
+  "enables.li1": "<b>將 §9.2 的承諾化為互動。</b>把每一個地方文本異本鏈接至漢文與藏文藏經中的對應段落——此處以並列對照表呈現，而非靜態的互見清單。",
+  "enables.li2": "<b>讓差異可見。</b>凡某一本就比丘尼相關段落有所增補、省略或改寫者，即將該格高亮——使「地方性文本異讀」一目了然。",
+  "enables.li3": "<b>段落層級鏈接，而非重新錄入。</b>各欄依經典編號即時取自 SAT（漢文）、rKTs/BDRC（藏文）與 gandhari.org（犍陀羅語）——檔案擁有的是對齊關係，而非文本本身。",
+  "enables.li4": "<b>論證的證據。</b>直接服務於研究課題：西北諸本如何以不同於通行藏經的方式處理比丘尼僧團。",
+  "chip.witness": "寫本：Bajaur 殘片 1 <b>▾</b>", "chip.align": "對齊方式：段落 <b>▾</b>", "chip.highlight": "高亮：差異 <b>✓</b>", "chip.add": "新增欄 <b>+</b>",
+  "chips.note": "「高亮：差異」可互動——點按即可顯示或隱藏下方的差異底色。灰顯的控件（寫本、對齊方式、新增欄）為設計預覽，在此版本中尚未啟用。",
+  "src.sourced": "四本寫本及其作為同一經之平行本的對應關係（BC 1 ‖ MN 142 ‖ MĀ 180 ‖ 根本說一切有部）與段落結構。",
+  "src.illus": "巴利文欄已依 SuttaCentral 錄入；犍陀羅語、漢文與藏文的釋讀及英譯仍待補。差異標記為示意性結構。",
+  "cell.src.pending": "釋讀待補", "cell.src.held": "釋讀暫緩（版權）", "cell.tr.pending": "英譯（據校本）· 待錄入",
+  "srckeep.label": "原始文獻 · 不經機器翻譯", "srckeep.note": "各寫本釋讀保留其原文",
+  "gandhari.note": "犍陀羅語：寫本為 Bajaur BC 1（Strauch 校訂）——釋讀因版權待清理暫緩；欄首鏈接至 BC 1 記錄。",
+  "chinese.note": "漢文：原文已依大正藏校核（中阿含經 瞿曇彌經／MĀ 180 · T. 1 no. 26 · 721c–723a）；英譯採自 Anālayo、Bingenheimer 與 Bucknell《中阿含》第三卷（BDK，2022），依 CC BY-SA 4.0（轉用須遵守相同方式共享）。",
+  "tibetan.note": "藏文：Śamathadeva《Abhidharmakośopāyikā-ṭīkā》（俱舍論釋疏）中的經文引文（德格丹珠爾 Toh 4094 · ju 254a–257a；據 Anālayo 判定，非甘珠爾經文）。烏金體原文經 84000 原典閱覽器自德格本轉錄並對齊各段——標註為草擬，待專家校核。尚無公開英譯（整合譯本編纂中）。",
+  "col.pericope": "段落", "col.gandhari": "犍陀羅語", "col.pali": "巴利語", "col.chinese": "漢文", "col.tibetan": "藏文",
+  "peri.1": "§1 緣起", "peri.2": "§2 施物", "peri.3": "§3 轉施", "peri.4": "§4 比丘尼僧", "peri.5": "§5 布施分別", "peri.6": "§6 施之清淨",
+  "legend.div": "與多數本相異", "legend.agree": "一致", "legend.absent": "<em style=\"color:var(--ink-faint);\">斜體淺色</em> = 該段缺失／節略",
+  "read.rubric": "釋讀對照表", "read.dtag": "示意性詮釋", "read.h2": "對照表能讓你看見什麼",
+  "read.lead": "此視圖的要旨在於比較：凡諸本對某段有所增補、省略或重新權衡者——尤其是<em class=\"sa\">比丘尼僧</em>作為福田的地位——其差異即變得可見且可徵引。",
+  "read.p2": "這正是本研究項目意在記錄的那類「地方性文本異讀」。此處所示的具體差異為示意；在正式版本中，每一處皆由所徵校本中的對應行支撐。",
+  "aside.sources.rubric": "來源", "aside.sources.p": "漢文依 T 編號取自 SAT；藏文依東北目錄號取自 rKTs；犍陀羅語取自 gandhari.org。",
+  "aside.export.rubric": "匯出", "aside.export.p": "對齊表可匯出為 CSV / TEI 平行切分 · 附穩定 URI。",
+  "aside.caveat.rubric": "提示", "aside.caveat.p": "巴利文欄已註明出處（SuttaCentral，CC0）；其餘各欄的釋讀與英譯待補，每條將徵引其校本。",
+  "prov.rubric": "數據出處",
+  "prov.sourced": "諸寫本及其作為同一經之平行本的地位。",
+  "prov.illus": "巴利文欄已據 SuttaCentral 錄入（巴利原文 · Bhikkhu Sujato 英譯，均為 CC0）；犍陀羅語、漢文與藏文的釋讀及其據校本的英譯尚未錄入。段落對齊為已考訂的框架；差異標記在考訂前為示意。",
+  "footer.legal": "演示版本 · 對照為示意 · <a href=\"/\">返回首頁</a>"
+};
+
+const syn = parallelById('CAFMTA-SYN-0001')!;
+---
+<BaseLayout
+  title="Parallel browser — CAVTA · Female Monasticism collection"
+  active="parallel"
+  mockbar="Demonstration build · <b>CAVTA</b> — Cross-canon parallel browser"
+  dict={buildDict(parallelHans, parallelHant)}
+  footerVariant="minimal"
+  footerLegal="Demonstration build · alignments illustrative"
+  showMtNotice={true}>
+
+<main class="wrap">
+
+  <div class="crumb"><a href="/" data-i18n="nav.home">Home</a> / <span data-i18n="crumb.parallels">Parallels</span> / Dakṣiṇāvibhaṅga</div>
+  <div class="pagehead">
+    <span class="rubric"><span data-i18n="head.synopsis">Synopsis</span> · CAFMTA-SYN-0001</span> <span class="pstate preview" data-i18n="ps.preview">Preview · one worked example</span>
+    <h1 style="margin-top:0.5rem;" data-i18n="head.h1">Dakṣiṇāvibhaṅga — four witnesses aligned</h1>
+    <div class="sub" data-i18n="head.sub">The regional Gāndhārī witness set against its Pāli, Chinese, and Tibetan counterparts, pericope by pericope</div>
+  </div>
+
+  <details class="enables">
+    <summary data-i18n="enables.summary">What this page enables</summary>
+    <div class="body">
+      <ul>
+        <li data-i18n="enables.li1"><b>The §9.2 promise, made interactive.</b> Links each regional text variant to its corresponding passage in the Chinese and Tibetan canons — here as a side-by-side synopsis rather than a static cross-reference list.</li>
+        <li data-i18n="enables.li2"><b>See the divergence.</b> Where versions add, omit, or recast a passage about nuns, the cell is highlighted — turning "localized textual variants" into something a reader can see at a glance.</li>
+        <li data-i18n="enables.li3"><b>Passage-level linking, not re-keying.</b> Columns are pulled live from SAT (Chinese), rKTs/BDRC (Tibetan) and gandhari.org (Gāndhārī) by canonical reference — the archive owns the alignment, not the texts.</li>
+        <li data-i18n="enables.li4"><b>Evidence for the argument.</b> Directly serves the research question on how the Northwest recensions treat the order of nuns differently from the standard canons.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="chips" style="margin-top:1.6rem;">
+    <span class="chip chip-off" data-i18n="chip.witness">witness: Bajaur frag. 1 <b>▾</b></span>
+    <span class="chip chip-off" data-i18n="chip.align">align by: pericope <b>▾</b></span>
+    <button type="button" id="hl-toggle" class="chip" aria-pressed="true" title="Toggle the divergence shading below" data-i18n="chip.highlight">highlight: divergences <b>✓</b></button>
+    <span class="chip chip-off" style="margin-left:auto;" data-i18n="chip.add">add column <b>+</b></span>
+  </div>
+
+  <p class="srcline" style="margin-top:0.6rem;"><span data-i18n="chips.note">“Highlight: divergences” is interactive — toggle it to show or hide the divergence shading below. The dimmed controls (witness, alignment, add column) are a design preview, not active in this build.</span></p>
+
+  <p class="srcline" style="margin-top:1.2rem;"><span class="dtag real">Sourced</span> <span data-i18n="src.sourced">the four witnesses and their alignment as parallels of one discourse (BC 1 ‖ MN 142 ‖ MĀ 180 ‖ Mūlasarvāstivāda) and the pericope structure.</span> &nbsp; <span class="dtag illus">Illustrative</span> <span data-i18n="src.illus">the Pāli column is entered from SuttaCentral; the Gāndhārī, Chinese, and Tibetan readings and translations are still pending. The divergence marking is illustrative structure.</span></p>
+
+  <p class="srcline" style="margin-top:0.4rem;"><span class="src-keep" data-i18n="srckeep.label">Source text · not machine-translated</span> <span class="mt-badge" data-i18n="srckeep.note">readings stay in their source language</span></p>
+
+  <p class="srcline" style="margin-top:0.4rem;"><span class="pstate planned">Rights</span> <span data-i18n="gandhari.note">Gāndhārī: witness = Bajaur BC 1 (ed. Strauch) — reading held pending rights clearance; the header links to the BC 1 record.</span></p>
+
+  <p class="srcline" style="margin-top:0.4rem;"><span class="dtag real">Sourced</span> <span data-i18n="chinese.note">Chinese: source verified against the Taishō (中阿含經 MĀ 180 · T. 1 no. 26 · 721c–723a); English from Anālayo, Bingenheimer &amp; Bucknell, Madhyama-āgama vol. III (BDK, 2022), under CC BY-SA 4.0 (reuse carries the ShareAlike obligation).</span></p>
+
+  <p class="srcline" style="margin-top:0.4rem;"><span class="pstate planned">Draft</span> <span data-i18n="tibetan.note">Tibetan: a discourse quotation in Śamathadeva’s Abhidharmakośopāyikā-ṭīkā (Derge Tengyur Toh. 4094 · ju 254a–257a; per Anālayo — not a Kangyur sūtra). Source readings transcribed from the Derge text via the 84000 source reader and aligned to the pericopes — marked draft, pending a specialist’s proof. No published English translation yet (the integral Upāyikā translation is in preparation).</span></p>
+
+  <div class="synopsis" style="margin-top:1rem;">
+    <div class="syn-head">
+      <div data-i18n="col.pericope">Pericope</div>
+      {/* Language label is i18n'd; the witness/canonical ref + its provenance link
+          come from witness_columns data — the single source of truth for the URLs. */}
+      {syn.witness_columns.map((c, i) => {
+        const ref = c.witness_ref ?? c.canonical_ref;
+        const key = ['col.gandhari', 'col.pali', 'col.chinese', 'col.tibetan'][i];
+        const ext = c.source_link ? /^https?:\/\//.test(c.source_link) : false;  // external repo vs internal record
+        return (
+          <div>
+            <span data-i18n={key}>{c.label}</span>{' '}
+            {c.source_link
+              ? <a class="w" href={c.source_link} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>{ref}{ext && <span class="ext"> ↗</span>}</a>
+              : <span class="w">{ref}</span>}
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Each cell: source-language reading (native script, NEVER machine-translated)
+         + a SOURCED English translation. Both pending until entered from the editions;
+         only the "pending" chrome labels are i18n'd, never the readings themselves. -->
+    {syn.pericopes.map((p, i) => (
+      <div class="syn-row">
+        <div class="peri" data-i18n={`peri.${i + 1}`}>{p.label}</div>
+        {p.cells.map((c, ci) => {
+          const col = syn.witness_columns[ci];
+          const colRef = col?.witness_ref ?? col?.canonical_ref;
+          const colExt = col?.source_link ? /^https?:\/\//.test(col.source_link) : false;
+          return (
+            <div class={`cell${c.divergence === 'div' ? ' div' : c.divergence === 'absent' ? ' absent' : ''}`}>
+              {c.source_text
+                ? (
+                  <>
+                    <div class="cell-src" lang={c.script === 'Tibetan' ? 'bo' : undefined} set:html={c.source_text}></div>
+                    {(c.source_status === 'draft' || c.source_ref) && (
+                      <div class="cell-cite">{c.source_status === 'draft' && <span class="draft-tag" title="AI-assisted draft — pending scholarly proofing">draft</span>}{c.source_ref}</div>
+                    )}
+                  </>
+                )
+                : (
+                  <div class="cell-pending">
+                    {col?.source_link
+                      ? <a class="cell-ref" href={col.source_link} {...(colExt ? { target: '_blank', rel: 'noopener' } : {})}>{colRef}{colExt && ' ↗'}</a>
+                      : <span class="cell-ref">{colRef}</span>}
+                    {' — '}<span class="cell-pending-tag" data-i18n={col?.rights_held ? 'cell.src.held' : 'cell.src.pending'}>{col?.rights_held ? 'reading held (rights)' : 'reading pending'}</span>
+                  </div>
+                )}
+              {c.translation_en && <div class="cell-tr">{c.translation_en}{c.translation_source && <span class="cell-cite"> · {c.translation_source}</span>}</div>}
+            </div>
+          );
+        })}
+      </div>
+    ))}
+
+  </div>
+
+  <div class="legend">
+    <span><span class="sw" style="background:rgba(164,56,42,0.18);"></span><span data-i18n="legend.div">Divergence from majority</span></span>
+    <span><span class="sw" style="background:var(--paper-panel);border:1px solid var(--line);"></span><span data-i18n="legend.agree">Agreement</span></span>
+    <span data-i18n="legend.absent"><em style="color:var(--ink-faint);">italic, faint</em> = passage absent / abbreviated</span>
+  </div>
+
+  <div class="planned-block">
+    <div class="ph"><span class="pstate planned" data-i18n="ps.planned">Planned</span><h4 data-i18n="prev.h4">The full concordance</h4></div>
+    <p data-i18n="prev.p">This one synopsis is worked end-to-end as a proof of the method. Extending passage-level alignment across the whole corpus — every regional witness set against its Pāli, Chinese, and Tibetan parallels — is in active development.</p>
+    <a class="more" href="/roadmap" data-i18n="prev.more">See the development roadmap →</a>
+  </div>
+
+  <section class="section">
+    <div class="editorial">
+      <div>
+        <span class="rubric" data-i18n="read.rubric">Reading the synopsis</span> <span class="dtag illus" data-i18n="read.dtag">Illustrative interpretation</span> <span class="mt-badge" data-i18n="mtbadge">Machine-translated</span>
+        <h2 style="margin:0.6rem 0 1rem;" data-i18n="read.h2">What a synopsis lets you see</h2>
+        <p class="lead" data-i18n="read.lead">The point of the view is comparative: where the recensions add, omit, or re-weight a passage — above all the place of the <em class="sa">bhikṣuṇī-saṅgha</em> as a field of merit — the divergence becomes visible and citable.</p>
+        <p data-i18n="read.p2">That is exactly the kind of "localized textual variant" the research project sets out to document. The specific divergences shown here are illustrative; in production each is backed by the line in the cited edition.</p>
+      </div>
+      <aside class="margin">
+        <div class="note"><span class="rubric" data-i18n="aside.sources.rubric">Sources</span><p data-i18n="aside.sources.p">Chinese pulled from SAT by T-number; Tibetan from rKTs by Tōhoku no.; Gāndhārī from gandhari.org.</p></div>
+        <div class="note"><span class="rubric" data-i18n="aside.export.rubric">Export</span><p data-i18n="aside.export.p">Alignment table as CSV / TEI parallel-segmentation · stable URI.</p></div>
+        <div class="note"><span class="rubric" data-i18n="aside.caveat.rubric">Caveat</span><p data-i18n="aside.caveat.p">The Pāli column is sourced (SuttaCentral, CC0); the other columns’ readings and translations are pending, each to cite its edition.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="provenance">
+    <span class="rubric" data-i18n="prov.rubric">Data provenance</span>
+    <ul>
+      <li><span class="dtag real">Sourced</span> &nbsp;<span data-i18n="prov.sourced">The witnesses and their status as parallels of one discourse.</span> <span class="cite">Gāndhārī BC 1: Strauch 2008/2017. Pāli MN 142: SuttaCentral. Chinese MĀ 180 (瞿曇彌經), Taishō vol. 1, no. 26: SAT. Tibetan: Śamathadeva, Abhidharmakośopāyikā-ṭīkā, Derge Tengyur Toh. 4094 (ju 254a–257a). Parallel set per Anālayo, <em>A Comparative Study of the Majjhima-nikāya</em>.</span></li>
+      <li><span class="dtag illus">Illustrative</span> &nbsp;<span data-i18n="prov.illus">The Pāli column is filled from SuttaCentral (Mahāsaṅgīti text · tr. Bhikkhu Sujato, both CC0); the Gāndhārī, Chinese, and Tibetan readings and their sourced translations are not yet entered. The pericope alignment is the sourced scaffold; the divergence marking is illustrative until sourced.</span></li>
+    </ul>
+  </div>
+
+</main>
+
+<style>
+  /* One live control: the highlight toggle. The other chips are a design preview. */
+  .chips .chip-off{opacity:0.5;pointer-events:none;}
+  button.chip{appearance:none;-webkit-appearance:none;cursor:pointer;}
+  #hl-toggle[aria-pressed="true"]{border-color:var(--cinnabar);color:var(--ink);}
+  #hl-toggle[aria-pressed="false"]{opacity:0.65;text-decoration:line-through;}
+  .synopsis.hl-off .syn-row .cell.div{background:transparent;}
+  .syn-head a.w{text-decoration:none;}
+  .syn-head a.w:hover{text-decoration:underline;}
+  .syn-head a.w .ext{opacity:0.7;}
+  /* Source-first cell: reading in native script, then a sourced English gloss. */
+  .syn-row .cell-src{font-size:0.95rem;color:var(--ink-soft);}
+  .syn-row .cell-tr{font-size:0.82rem;color:var(--ink-soft);margin-top:0.45rem;padding-top:0.4rem;border-top:1px dotted var(--line-soft);}
+  .syn-row .cell-cite{color:var(--ink-faint);font-size:0.72rem;}
+  /* Pending cell: witness reference (linked) + a muted "reading pending" tag. */
+  .syn-row .cell-ref{font-size:0.8rem;color:var(--ochre);text-decoration:none;border-bottom:1px dotted var(--line-soft);}
+  .syn-row .cell-ref:hover{border-bottom-style:solid;}
+  .syn-row .cell-pending-tag{font-family:var(--mono);font-size:0.56rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-faint);opacity:0.8;white-space:nowrap;}
+  .syn-row .draft-tag{display:inline-block;font-family:var(--mono);font-size:0.5rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cinnabar);border:1px solid #d8b0a8;border-radius:2px;padding:0 0.25rem;margin-right:0.35rem;vertical-align:middle;}
+</style>
+<script>
+  (() => {
+    const btn = document.getElementById('hl-toggle');
+    const syn = document.querySelector('.synopsis');
+    if (!btn || !syn) return;
+    const apply = () => syn.classList.toggle('hl-off', btn.getAttribute('aria-pressed') !== 'true');
+    btn.addEventListener('click', () => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      apply();
+    });
+    apply();
+  })();
+</script>
+
+</BaseLayout>

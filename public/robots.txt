@@ -1,0 +1,5 @@
+# Provisional-name demonstration build with illustrative placeholder records.
+# Kept out of search indexes for now. To allow indexing, replace the two lines
+# below with "Allow: /" and remove the noindex meta in BaseLayout.astro.
+User-agent: *
+Disallow: /

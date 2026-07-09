@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDict } from '../i18n/chrome';
+---
+<BaseLayout
+  title="Not found — CAVTA"
+  description="The page you requested is not part of this build."
+  mockbar="Demonstration build · <b>CAVTA</b>"
+  dict={buildDict()}
+  footerVariant="minimal"
+  footerLegal="Demonstration build">
+
+<main class="wrap">
+
+  <div class="pagehead" style="padding-top:3rem;">
+    <span class="rubric">404 · not here</span>
+    <h1 style="margin-top:0.5rem;">This page is not part of the archive</h1>
+    <div class="sub" style="max-width:56ch;">The address you followed does not resolve. It may be a feature still in development, or a link that has moved. The doors below reach everything this build holds.</div>
+  </div>
+
+  <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.8rem;">
+    <a class="btn primary" href="/">Home</a>
+    <a class="btn" href="/search">Search the corpus</a>
+    <a class="btn" href="/the-nuns">The nuns</a>
+    <a class="btn" href="/roadmap">Roadmap</a>
+  </div>
+
+</main>
+
+</BaseLayout>
